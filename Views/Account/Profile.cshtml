@@ -13,7 +13,6 @@
 
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading">
-        <span class="eyebrow">Compte</span>
         <h1 class="page-title">Mon profil</h1>
         <p class="page-subtitle">Informations associées à votre compte HelpDesk.</p>
     </div>
@@ -21,12 +20,12 @@
     <div class="row g-4">
         <div class="col-lg-4">
             <article class="hd-card hd-card-body text-center">
-                <span class="avatar mx-auto" style="width: 72px; height: 72px; border-radius: 20px; font-size: 1.5rem;">@initials</span>
+                <span class="avatar avatar-profile mx-auto">@initials</span>
                 <h2 class="h5 mt-3 mb-1">@Model.FullName</h2>
                 <span class="badge-role">@Model.Role</span>
                 <hr />
                 <p class="text-muted small mb-0">
-                    <i class="bi bi-shield-check me-1"></i>
+                    <i class="ti-icon ti-shield-check me-1"></i>
                     Votre compte est actif et prêt à être utilisé.
                 </p>
             </article>
@@ -39,7 +38,7 @@
                         <h2>Informations personnelles</h2>
                         <p>Détails enregistrés lors de votre inscription.</p>
                     </div>
-                    <i class="bi bi-person-badge fs-4 text-primary"></i>
+                    <i class="ti-icon ti-id-badge fs-4 text-primary"></i>
                 </div>
                 <div class="hd-card-body">
                     <dl class="row mb-0">
@@ -56,7 +55,7 @@
             </article>
 
             <div class="alert alert-light border mt-4 mb-0">
-                <i class="bi bi-info-circle me-2"></i>
+                <i class="ti-icon ti-info-circle me-2"></i>
                 La modification des informations du profil sera disponible prochainement.
             </div>
         </div>

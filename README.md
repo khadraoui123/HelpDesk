@@ -20,6 +20,7 @@ A role-based help desk platform built with **ASP.NET Core 8 MVC**. It lets users
 - [Build and Run](#build-and-run)
 - [Troubleshooting](#troubleshooting)
 - [Demo Checklist](#demo-checklist)
+- [Changelog](CHANGELOG.md)
 
 ---
 

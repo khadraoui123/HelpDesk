@@ -6,12 +6,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace utilisateur</span>
             <h1 class="page-title">Mes Réclamations</h1>
             <p class="page-subtitle">Retrouvez toutes vos demandes et suivez leur avancement.</p>
         </div>
         <a class="btn btn-primary" asp-controller="User" asp-action="Create">
-            <i class="bi bi-plus-lg me-2"></i>Nouvelle Réclamation
+            <i class="ti-icon ti-plus me-2"></i>Nouvelle Réclamation
         </a>
     </div>
 
@@ -21,7 +20,7 @@
                 <h2>Toutes mes réclamations</h2>
                 <p>@Model.Count() réclamation(s) enregistrée(s).</p>
             </div>
-            <span class="badge-role"><i class="bi bi-chat-square-text me-1"></i>@Model.Count()</span>
+            <span class="badge-role"><i class="ti-icon ti-message me-1"></i>@Model.Count()</span>
         </div>
 
         <div class="table-responsive">
@@ -54,7 +53,7 @@
                                         <a class="btn btn-sm btn-outline-primary"
                                            asp-controller="User" asp-action="Details" asp-route-id="@item.Id"
                                            title="Voir les détails">
-                                            <i class="bi bi-eye me-1"></i>Détails
+                                            <i class="ti-icon ti-eye me-1"></i>Détails
                                         </a>
 
                                         @if (item.Status == ReclamationStatus.PasEncoreTraitee)
@@ -62,14 +61,14 @@
                                             <a class="btn btn-sm btn-outline-secondary"
                                                asp-controller="User" asp-action="Edit" asp-route-id="@item.Id"
                                                title="Modifier la réclamation">
-                                                <i class="bi bi-pencil me-1"></i>Modifier
+                                                <i class="ti-icon ti-pencil me-1"></i>Modifier
                                             </a>
 
                                             <form asp-controller="User" asp-action="Delete" asp-route-id="@item.Id"
                                                   method="post"
                                                   data-confirm="Supprimer définitivement la réclamation @item.Code ?">
                                                 <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
-                                                    <i class="bi bi-trash me-1"></i>Supprimer
+                                                    <i class="ti-icon ti-trash me-1"></i>Supprimer
                                                 </button>
                                             </form>
                                         }
@@ -77,12 +76,12 @@
                                         {
                                             <form asp-controller="User" asp-action="Approve" asp-route-id="@item.Id" method="post">
                                                 <button type="submit" class="btn btn-sm btn-outline-success" title="Approuver la solution">
-                                                    <i class="bi bi-check-lg me-1"></i>Approuver
+                                                    <i class="ti-icon ti-check me-1"></i>Approuver
                                                 </button>
                                             </form>
                                             <form asp-controller="User" asp-action="Reject" asp-route-id="@item.Id" method="post">
                                                 <button type="submit" class="btn btn-sm btn-outline-warning" title="Rejeter la solution">
-                                                    <i class="bi bi-x-lg me-1"></i>Rejeter
+                                                    <i class="ti-icon ti-x me-1"></i>Rejeter
                                                 </button>
                                             </form>
                                         }
@@ -96,11 +95,11 @@
                         <tr>
                             <td colspan="7">
                                 <div class="empty-state">
-                                    <span class="empty-icon"><i class="bi bi-inbox"></i></span>
+                                    <span class="empty-icon"><i class="ti-icon ti-inbox"></i></span>
                                     <h3 class="h6 mt-3 mb-1">Aucune réclamation</h3>
                                     <p class="text-muted small mb-0">Créez votre première demande pour commencer.</p>
                                     <a class="btn btn-primary btn-sm mt-3" asp-controller="User" asp-action="Create">
-                                        <i class="bi bi-plus-lg me-1"></i>Nouvelle réclamation
+                                        <i class="ti-icon ti-plus me-1"></i>Nouvelle réclamation
                                     </a>
                                 </div>
                             </td>

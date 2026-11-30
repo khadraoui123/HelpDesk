@@ -6,12 +6,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace utilisateur</span>
             <h1 class="page-title">Mes réclamations</h1>
             <p class="page-subtitle">Consultez, modifiez et suivez toutes vos demandes.</p>
         </div>
         <a class="btn btn-primary" asp-controller="Reclamation" asp-action="Create">
-            <i class="bi bi-plus-lg me-2"></i>Nouvelle réclamation
+            <i class="ti-icon ti-plus me-2"></i>Nouvelle réclamation
         </a>
     </div>
 
@@ -57,7 +56,7 @@
                                         }
                                         else if (item.IsApproved == false)
                                         {
-                                            <span class="status-badge status-pending">Rejetée</span>
+                                            <span class="status-badge status-danger">Désapprouvée</span>
                                         }
                                         else
                                         {
@@ -71,21 +70,21 @@
                                 </td>
                                 <td>
                                     <div class="d-flex flex-wrap justify-content-end gap-1">
-                                        <a class="btn btn-sm btn-outline-primary" title="Détails"
+                                        <a class="btn btn-sm btn-outline-primary" aria-label="Voir les détails de @item.Code"
                                            asp-controller="Reclamation" asp-action="Details" asp-route-id="@item.Id">
-                                            <i class="bi bi-eye"></i>
+                                            <i class="ti-icon ti-eye" aria-hidden="true"></i>
                                         </a>
 
                                         @if (item.Status == ReclamationStatus.PasEncoreTraitee)
                                         {
-                                            <a class="btn btn-sm btn-outline-secondary" title="Modifier"
+                                            <a class="btn btn-sm btn-outline-secondary" aria-label="Modifier la réclamation @item.Code"
                                                asp-controller="Reclamation" asp-action="Edit" asp-route-id="@item.Id">
-                                                <i class="bi bi-pencil"></i>
+                                                <i class="ti-icon ti-pencil" aria-hidden="true"></i>
                                             </a>
                                             <form asp-controller="Reclamation" asp-action="Delete" asp-route-id="@item.Id"
                                                   method="post" data-confirm="Voulez-vous vraiment supprimer cette réclamation ?">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
-                                                    <i class="bi bi-trash"></i>
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Supprimer la réclamation @item.Code">
+                                                    <i class="ti-icon ti-trash" aria-hidden="true"></i>
                                                 </button>
                                             </form>
                                         }
@@ -93,13 +92,13 @@
                                         @if (item.Status == ReclamationStatus.Resolue)
                                         {
                                             <form asp-controller="Reclamation" asp-action="Approve" asp-route-id="@item.Id" method="post">
-                                                <button type="submit" class="btn btn-sm btn-success" title="Approuver">
-                                                    <i class="bi bi-hand-thumbs-up"></i>
+                                                <button type="submit" class="btn btn-sm btn-success" aria-label="Approuver la solution de @item.Code">
+                                                    <i class="ti-icon ti-thumb-up" aria-hidden="true"></i>
                                                 </button>
                                             </form>
                                             <form asp-controller="Reclamation" asp-action="Reject" asp-route-id="@item.Id" method="post">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Rejeter">
-                                                    <i class="bi bi-hand-thumbs-down"></i>
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Rejeter la solution de @item.Code">
+                                                    <i class="ti-icon ti-thumb-down" aria-hidden="true"></i>
                                                 </button>
                                             </form>
                                         }
@@ -113,13 +112,13 @@
                         <tr>
                             <td colspan="7">
                                 <div class="empty-state">
-                                    <span class="empty-icon"><i class="bi bi-inbox"></i></span>
+                                    <span class="empty-icon"><i class="ti-icon ti-inbox"></i></span>
                                     <h3 class="h6 mt-3 mb-1">Aucune réclamation</h3>
                                     <p class="text-muted small mb-0">
                                         Créez votre première réclamation pour commencer le suivi.
                                     </p>
                                     <a class="btn btn-primary btn-sm mt-3" asp-controller="Reclamation" asp-action="Create">
-                                        <i class="bi bi-plus-lg me-1"></i>Créer une réclamation
+                                        <i class="ti-icon ti-plus me-1"></i>Créer une réclamation
                                     </a>
                                 </div>
                             </td>

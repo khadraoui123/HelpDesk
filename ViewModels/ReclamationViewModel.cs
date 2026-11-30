@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using HelpDesk.Models.Enums;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace HelpDesk.ViewModels;
@@ -28,4 +29,12 @@ public class ReclamationViewModel
     [Display(Name = "Description")]
     [DataType(DataType.MultilineText)]
     public string Description { get; set; } = string.Empty;
+
+    [Display(Name = "Capture d'écran (facultative)")]
+    public IFormFile? Screenshot { get; set; }
+
+    [StringLength(8000, ErrorMessage = "Les journaux ne peuvent pas dépasser 8000 caractères.")]
+    [Display(Name = "Journaux (facultatif)")]
+    [DataType(DataType.MultilineText)]
+    public string? Logs { get; set; }
 }

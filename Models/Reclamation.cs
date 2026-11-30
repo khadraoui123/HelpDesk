@@ -18,6 +18,12 @@ public class Reclamation
     [Required]
     public string Description { get; set; } = string.Empty;
 
+    [StringLength(8000)]
+    public string? Logs { get; set; }
+
+    [StringLength(300)]
+    public string? ScreenshotPath { get; set; }
+
     [Required]
     [StringLength(100)]
     public string Type { get; set; } = string.Empty;

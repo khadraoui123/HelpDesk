@@ -8,54 +8,57 @@
     var firstName = string.IsNullOrWhiteSpace(currentUser?.FullName)
         ? "technicien"
         : currentUser!.FullName.Split(' ')[0];
+    var resolvedRate = Model.TotalAssigned > 0
+        ? (int)Math.Round(Model.Resolue * 100.0 / Model.TotalAssigned)
+        : 0;
 }
 
-<div class="container-fluid px-3 px-lg-4 py-4">
-    <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
+<div class="container-fluid hd-dashboard px-3 px-lg-4 py-4">
+    <div class="page-heading page-header page-header-border d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace technicien</span>
-            <h1 class="page-title">Bonjour, @firstName 🛠️</h1>
+            <p class="db-eyebrow">Espace technicien</p>
+            <h1 class="page-title">Bonjour, @firstName</h1>
             <p class="page-subtitle">Suivez vos réclamations assignées et prenez en charge les nouvelles demandes.</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             @if (Model.PasDeSolution > 0)
             {
-                <span class="badge-role"><i class="bi bi-exclamation-circle me-1"></i>@Model.PasDeSolution sans solution</span>
+                <span class="badge-role"><i class="ti-icon ti-alert-circle me-1"></i>@Model.PasDeSolution sans solution</span>
             }
             <a class="btn btn-primary" asp-controller="Technician" asp-action="AvailableReclamations">
-                <i class="bi bi-inbox me-2"></i>Voir les disponibles
+                <i class="ti-icon ti-inbox me-2"></i>Voir les disponibles
             </a>
         </div>
     </div>
 
     <div class="row g-4 mb-4">
         <div class="col-sm-6 col-xl-3">
-            <article class="hd-card stat-card stat-card-primary">
-                <span class="stat-icon"><i class="bi bi-clipboard2-check"></i></span>
+            <article class="hd-card card card-sm stat-card stat-card-primary">
+                <span class="stat-icon"><i class="ti-icon ti-clipboard-check"></i></span>
                 <p class="stat-label">Assignées</p>
                 <div class="stat-value">@Model.TotalAssigned</div>
                 <p class="stat-hint">Réclamations prises en charge</p>
             </article>
         </div>
         <div class="col-sm-6 col-xl-3">
-            <article class="hd-card stat-card stat-card-info">
-                <span class="stat-icon"><i class="bi bi-gear-wide-connected"></i></span>
+            <article class="hd-card card card-sm stat-card stat-card-info">
+                <span class="stat-icon"><i class="ti-icon ti-settings"></i></span>
                 <p class="stat-label">En cours</p>
                 <div class="stat-value">@Model.EnCours</div>
                 <p class="stat-hint">Actuellement traitées</p>
             </article>
         </div>
         <div class="col-sm-6 col-xl-3">
-            <article class="hd-card stat-card stat-card-success">
-                <span class="stat-icon"><i class="bi bi-check2-circle"></i></span>
+            <article class="hd-card card card-sm stat-card stat-card-success">
+                <span class="stat-icon"><i class="ti-icon ti-circle-check"></i></span>
                 <p class="stat-label">Résolues</p>
                 <div class="stat-value">@Model.Resolue</div>
                 <p class="stat-hint">Solution proposée à l'utilisateur</p>
             </article>
         </div>
         <div class="col-sm-6 col-xl-3">
-            <article class="hd-card stat-card stat-card-warning">
-                <span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
+            <article class="hd-card card card-sm stat-card stat-card-warning">
+                <span class="stat-icon"><i class="ti-icon ti-hourglass"></i></span>
                 <p class="stat-label">Disponibles</p>
                 <div class="stat-value">@Model.Available</div>
                 <p class="stat-hint">En attente de prise en charge</p>
@@ -65,8 +68,8 @@
 
     <div class="row g-4 mb-4">
         <div class="col-lg-4">
-            <article class="hd-card stat-card stat-card-warning rating-card">
-                <span class="stat-icon"><i class="bi bi-star-fill"></i></span>
+            <article class="hd-card card card-sm stat-card stat-card-warning rating-card">
+                <span class="stat-icon"><i class="ti-icon ti-star-filled"></i></span>
                 <p class="stat-label">Ma note moyenne</p>
                 <div class="stat-value rating-value">
                     @Model.AverageRating.ToString("0.0") <span class="stat-suffix">/ 5</span>
@@ -76,7 +79,7 @@
                      aria-label="Moyenne @Model.AverageRating.ToString("0.0") sur 5">
                     @for (var star = 1; star <= 5; star++)
                     {
-                        <i class="bi @(star <= Model.RoundedAverageRating ? "bi-star-fill rating-star-on" : "bi-star")"></i>
+                        <i class="ti-icon @(star <= Model.RoundedAverageRating ? "ti-star-filled rating-star-on" : "ti-star")"></i>
                     }
                 </div>
             </article>
@@ -88,7 +91,7 @@
                         <h2>Derniers avis</h2>
                         <p>Commentaires laissés par les utilisateurs.</p>
                     </div>
-                    <span class="badge-role"><i class="bi bi-chat-quote me-1"></i>@Model.RatedCount</span>
+                    <span class="badge-role"><i class="ti-icon ti-message-circle me-1"></i>@Model.RatedCount</span>
                 </div>
                 <div class="hd-card-body">
                     @if (Model.RecentFeedback.Any())
@@ -107,7 +110,7 @@
                                         <div class="rating-display" aria-label="@feedback.Rating sur 5">
                                             @for (var star = 1; star <= 5; star++)
                                             {
-                                                <i class="bi @(star <= feedback.Rating ? "bi-star-fill rating-star-on" : "bi-star")"></i>
+                                                <i class="ti-icon @(star <= feedback.Rating ? "ti-star-filled rating-star-on" : "ti-star")"></i>
                                             }
                                         </div>
                                     </div>
@@ -124,7 +127,7 @@
                     else
                     {
                         <div class="empty-state">
-                            <span class="empty-icon"><i class="bi bi-star"></i></span>
+                            <span class="empty-icon"><i class="ti-icon ti-star"></i></span>
                             <h3 class="h6 mt-3 mb-1">Aucun avis pour le moment</h3>
                             <p class="text-muted small mb-0">Les avis apparaîtront après la clôture des réclamations.</p>
                         </div>
@@ -134,17 +137,17 @@
         </div>
     </div>
 
-    <div class="row g-4 mb-4">
-        <div class="col-12">
-            <section class="hd-card chart-card h-100">
-                <div class="hd-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="row g-4 mb-4 align-items-stretch">
+        <div class="col-12 col-xl-8">
+            <section class="hd-card card chart-card h-100" data-motion-static>
+                <div class="hd-card-header card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div>
                         <h2>Performance mensuelle</h2>
                         <p>Réclamations résolues, regroupées par mois et par année.</p>
                     </div>
-                    <span class="chart-pill"><i class="bi bi-graph-up-arrow me-1"></i>@Model.Resolue résolue(s)</span>
+                    <span class="chart-pill"><i class="ti-icon ti-chart-line me-1"></i>@Model.Resolue résolue(s)</span>
                 </div>
-                <div class="chart-body">
+                <div class="chart-body card-body">
                     <div class="chart-canvas-wrap">
                         <canvas id="technicianResolvedChart" role="img"
                                 aria-label="Nombre de réclamations résolues par mois"></canvas>
@@ -155,29 +158,52 @@
                 </div>
             </section>
         </div>
+        <div class="col-12 col-xl-4">
+            <section class="hd-card card db-rail h-100">
+                <div class="hd-card-header">
+                    <div>
+                        <h2>File de travail</h2>
+                        <p>Ce qui attend votre intervention.</p>
+                    </div>
+                </div>
+                <div class="hd-card-body">
+                    <div class="db-meter" role="img" aria-label="Taux de résolution : @resolvedRate %">
+                        <span class="db-meter-fill" style="width: @resolvedRate%"></span>
+                    </div>
+                    <p class="db-list-caption">Taux de résolution</p>
+                    <dl class="db-list">
+                        <div><dt>Disponibles</dt><dd>@Model.Available</dd></div>
+                        <div><dt>En cours</dt><dd>@Model.EnCours</dd></div>
+                        <div><dt>Résolues</dt><dd>@Model.Resolue</dd></div>
+                        <div><dt>Pas de solution</dt><dd>@Model.PasDeSolution</dd></div>
+                    </dl>
+                </div>
+            </section>
+        </div>
     </div>
 
-    <section class="hd-card">
-        <div class="hd-card-header">
+    <section class="hd-card card">
+        <div class="hd-card-header card-header">
             <div>
                 <h2>Réclamations récentes</h2>
                 <p>Vos 5 dernières réclamations assignées.</p>
             </div>
             <a class="btn btn-sm btn-outline-primary" asp-controller="Technician" asp-action="MyReclamations">
-                <i class="bi bi-list me-1"></i>Voir toutes mes réclamations
+                <i class="ti-icon ti-menu-2 me-1"></i>Voir toutes mes réclamations
             </a>
         </div>
 
-        <div class="table-responsive">
-            <table class="hd-table">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Réclamations récentes du technicien">
+            <table class="hd-table table table-vcenter card-table table-mobile-md">
+                <caption class="visually-hidden">Réclamations récentes du technicien</caption>
                 <thead>
                     <tr>
-                        <th>Code</th>
-                        <th>Titre</th>
-                        <th>Utilisateur</th>
-                        <th>Statut</th>
-                        <th>Date</th>
-                        <th class="text-end">Actions</th>
+                        <th scope="col">Code</th>
+                        <th scope="col">Titre</th>
+                        <th scope="col">Utilisateur</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Date</th>
+                        <th scope="col" class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -186,16 +212,16 @@
                         foreach (var item in Model.RecentComplaints)
                         {
                             <tr>
-                                <td class="fw-semibold">@item.Code</td>
-                                <td>@item.Titre</td>
-                                <td>@item.User?.FullName</td>
-                                <td><partial name="_StatusBadge" model="item.Status" /></td>
-                                <td>@item.CreatedAt.ToString("dd/MM/yyyy")</td>
-                                <td>
+                                <td class="fw-semibold" data-label="Code">@item.Code</td>
+                                <td data-label="Titre">@item.Titre</td>
+                                <td data-label="Utilisateur">@item.User?.FullName</td>
+                                <td data-label="Statut"><partial name="_StatusBadge" model="item.Status" /></td>
+                                <td data-label="Date">@item.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                <td data-label="Actions">
                                     <div class="d-flex justify-content-end">
                                         <a class="btn btn-sm btn-outline-primary"
                                            asp-controller="Technician" asp-action="Details" asp-route-id="@item.Id">
-                                            <i class="bi bi-gear me-1"></i>Gérer
+                                            <i class="ti-icon ti-settings me-1"></i>Gérer
                                         </a>
                                     </div>
                                 </td>
@@ -207,12 +233,12 @@
                         <tr>
                             <td colspan="6">
                                 <div class="empty-state">
-                                    <span class="empty-icon"><i class="bi bi-clipboard2-x"></i></span>
+                                    <span class="empty-icon"><i class="ti-icon ti-clipboard-x"></i></span>
                                     <h3 class="h6 mt-3 mb-1">Aucune réclamation assignée</h3>
                                     <p class="text-muted small mb-0">Prenez en charge une demande disponible pour commencer.</p>
                                     <a class="btn btn-primary btn-sm mt-3"
                                        asp-controller="Technician" asp-action="AvailableReclamations">
-                                        <i class="bi bi-inbox me-1"></i>Voir les réclamations disponibles
+                                        <i class="ti-icon ti-inbox me-1"></i>Voir les réclamations disponibles
                                     </a>
                                 </div>
                             </td>
@@ -223,7 +249,7 @@
         </div>
         <div class="table-footer d-flex flex-wrap justify-content-between gap-2">
             <span>@Model.RecentComplaints.Count() sur @Model.TotalAssigned réclamation(s) assignée(s)</span>
-            <span><i class="bi bi-shield-check me-1"></i>Vous ne voyez que vos propres réclamations</span>
+            <span><i class="ti-icon ti-shield-check me-1"></i>Vous ne voyez que vos propres réclamations</span>
         </div>
     </section>
 </div>
@@ -247,12 +273,15 @@
             const labels = chartData.map(item => item.Label);
             const values = chartData.map(item => item.Value);
             const chartContext = canvas.getContext('2d');
-            const gradient = chartContext.createLinearGradient(0, 0, 0, 320);
-            gradient.addColorStop(0, '#2563eb');
-            gradient.addColorStop(1, '#7c3aed');
 
-            Chart.defaults.font.family = '"Inter", system-ui, sans-serif';
-            Chart.defaults.color = '#64748b';
+            const styles = getComputedStyle(document.body);
+            const token = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+            const mint = token('--hd-mint', '#5fd69b');
+            const cream = token('--hd-muted', '#b9b4ab');
+            const line = token('--hd-line', '#2a2a2e');
+
+            Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+            Chart.defaults.color = cream;
 
             new Chart(chartContext, {
                 type: 'bar',
@@ -261,9 +290,10 @@
                     datasets: [{
                         label: 'Réclamations résolues',
                         data: values,
-                        backgroundColor: gradient,
-                        hoverBackgroundColor: '#4f46e5',
-                        borderRadius: 10,
+                        backgroundColor: mint,
+                        hoverBackgroundColor: mint,
+                        borderColor: 'transparent',
+                        borderRadius: 4,
                         borderSkipped: false,
                         maxBarThickness: 48
                     }]
@@ -271,20 +301,19 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    animation: {
-                        duration: 900,
-                        easing: 'easeOutQuart'
-                    },
+                    animation: false,
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: 'rgba(15, 23, 42, .94)',
+                            backgroundColor: 'rgba(11, 11, 12, .96)',
                             padding: 12,
                             cornerRadius: 10,
                             displayColors: false,
                             callbacks: {
-                                label: (context) =>
-                                    ` ${context.parsed.y} réclamation(s) résolue(s)`
+                                label: (context) => {
+                                    var value = ` ${context.parsed.y} réclamation(s) résolue(s)`;
+                                    return window.HDI18n && window.HDI18n.t ? window.HDI18n.t(value) : value;
+                                }
                             }
                         }
                     },
@@ -296,7 +325,7 @@
                         y: {
                             beginAtZero: true,
                             ticks: { precision: 0, stepSize: 1 },
-                            grid: { color: 'rgba(148, 163, 184, .18)' }
+                            grid: { color: line }
                         }
                     }
                 }

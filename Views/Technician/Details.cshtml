@@ -8,12 +8,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace technicien</span>
             <h1 class="page-title">@complaint.Code</h1>
             <p class="page-subtitle">@complaint.Titre</p>
         </div>
         <a class="btn btn-outline-secondary" asp-controller="Technician" asp-action="MyReclamations">
-            <i class="bi bi-arrow-left me-2"></i>Retour à mes réclamations
+            <i class="ti-icon ti-arrow-left me-2"></i>Retour à mes réclamations
         </a>
     </div>
 
@@ -61,7 +60,7 @@
                         <h2>Demandeur</h2>
                         <p>Coordonnées de l'utilisateur concerné.</p>
                     </div>
-                    <i class="bi bi-person-circle fs-4 text-primary"></i>
+                    <i class="ti-icon ti-user-circle fs-4 text-primary"></i>
                 </div>
                 <div class="hd-card-body">
                     <dl class="row mb-0">
@@ -97,7 +96,7 @@
                         <form asp-controller="Technician" asp-action="UpdateStatus" asp-route-id="@complaint.Id" method="post">
                             <input type="hidden" name="status" value="@ReclamationStatus.Resolue" />
                             <button type="submit" class="btn btn-sm btn-outline-success">
-                                <i class="bi bi-check-lg me-1"></i>Résolue
+                                <i class="ti-icon ti-check me-1"></i>Résolue
                             </button>
                         </form>
                         <form asp-controller="Technician" asp-action="UpdateStatus" asp-route-id="@complaint.Id" method="post">
@@ -114,7 +113,7 @@
                         <form asp-controller="Technician" asp-action="CloseComplaint" asp-route-id="@complaint.Id" method="post"
                               data-confirm="Clôturer définitivement cette réclamation ?">
                             <button type="submit" class="btn btn-success">
-                                <i class="bi bi-lock me-2"></i>Clôturer la réclamation
+                                <i class="ti-icon ti-lock me-2"></i>Clôturer la réclamation
                             </button>
                         </form>
                     }
@@ -122,10 +121,10 @@
                     {
                         <button type="button" class="btn btn-outline-secondary" disabled
                                 title="La clôture nécessite l'approbation de l'utilisateur">
-                            <i class="bi bi-lock me-2"></i>Clôturer la réclamation
+                            <i class="ti-icon ti-lock me-2"></i>Clôturer la réclamation
                         </button>
                         <p class="text-muted small mt-2 mb-0">
-                            <i class="bi bi-info-circle me-1"></i>
+                            <i class="ti-icon ti-info-circle me-1"></i>
                             L'utilisateur doit approuver la solution avant la clôture.
                         </p>
                     }
@@ -134,13 +133,15 @@
         </div>
     </div>
 
+    <partial name="_RequestEvidence" model="complaint" />
+
     <section class="hd-card mt-4">
         <div class="hd-card-header">
             <div>
                 <h2>Actions correctives</h2>
                 <p>Historique des interventions réalisées sur cette réclamation.</p>
             </div>
-            <span class="badge-role"><i class="bi bi-tools me-1"></i>@complaint.CorrectiveActions.Count</span>
+            <span class="badge-role"><i class="ti-icon ti-tools me-1"></i>@complaint.CorrectiveActions.Count</span>
         </div>
 
         <div class="table-responsive">
@@ -185,7 +186,7 @@
                 <h2>Ajouter une action corrective</h2>
                 <p>Décrivez l'intervention réalisée. Le statut passera automatiquement en cours de traitement.</p>
             </div>
-            <i class="bi bi-plus-circle fs-4 text-primary"></i>
+            <i class="ti-icon ti-circle-plus fs-4 text-primary"></i>
         </div>
         <div class="hd-card-body">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -210,14 +211,14 @@
                     <div class="col-md-8">
                         <label asp-for="AddAction.Description" class="form-label"></label>
                         <textarea asp-for="AddAction.Description" class="form-control" rows="4"
-                                  placeholder="Décrivez l'action réalisée..."></textarea>
+                                  placeholder="Décrivez l'action réalisée…"></textarea>
                         <span asp-validation-for="AddAction.Description" class="text-danger"></span>
                     </div>
                 </div>
 
                 <div class="mt-3">
                     <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-plus-lg me-2"></i>Ajouter l'action
+                        <i class="ti-icon ti-plus me-2"></i>Ajouter l'action
                     </button>
                 </div>
             </form>

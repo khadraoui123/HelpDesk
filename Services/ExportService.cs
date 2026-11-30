@@ -121,7 +121,7 @@ public class ExportService : IExportService
             {
                 page.Size(PageSizes.A4.Landscape());
                 page.Margin(1.2f, Unit.Centimetre);
-                page.DefaultTextStyle(text => text.FontSize(9).FontFamily("Arial"));
+                page.DefaultTextStyle(text => text.FontSize(9).FontFamily("Lato"));
 
                 page.Header().Row(row =>
                 {
@@ -130,7 +130,8 @@ public class ExportService : IExportService
                         .Height(48)
                         .Background(BrandColor)
                         .CornerRadius(8)
-                        .Padding(12)
+                        .AlignCenter()
+                        .AlignMiddle()
                         .Text("HD")
                         .Bold()
                         .FontSize(16)

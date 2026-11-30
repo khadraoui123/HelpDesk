@@ -11,66 +11,63 @@
     </section>
 
     <section class="auth-form-side">
-        <div class="auth-glass" data-aos="zoom-in" data-aos-duration="750">
-            <div class="auth-card-header" data-aos="fade-down" data-aos-delay="80">
-                <span class="auth-icon"><i class="bi bi-shield-lock"></i></span>
-                <span class="auth-kicker">Espace sécurisé</span>
+        <div class="auth-glass auth-card">
+            <div class="auth-card-header">
+                <p class="auth-card-eyebrow">Connexion</p>
                 <h1>Bon retour parmi nous</h1>
                 <p>Connectez-vous pour piloter vos réclamations en temps réel.</p>
             </div>
 
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-            <form asp-controller="Account" asp-action="Login" method="post">
+            <form asp-controller="Account" asp-action="Login" method="post" data-auth-login>
                 <input type="hidden" asp-for="ReturnUrl" />
 
-                <div class="mb-3 auth-field" data-aos="fade-up" data-aos-delay="120">
+                <div class="mb-3 auth-field">
                     <label asp-for="Email" class="form-label"></label>
                     <div class="input-group input-group-glass">
-                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                        <input asp-for="Email" class="form-control" autocomplete="username"
+                        <span class="input-group-text"><i class="ti-icon ti-mail"></i></span>
+                        <input asp-for="Email" class="form-control" autocomplete="username" spellcheck="false"
                                placeholder="vous@exemple.com" />
                     </div>
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
-                <div class="mb-4 auth-field" data-aos="fade-up" data-aos-delay="180">
+                <div class="mb-4 auth-field">
                     <label asp-for="Password" class="form-label"></label>
                     <div class="input-group input-group-glass">
-                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                        <input asp-for="Password" class="form-control" autocomplete="current-password"
+                        <span class="input-group-text"><i class="ti-icon ti-lock"></i></span>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" spellcheck="false"
                                placeholder="Votre mot de passe" />
                         <button class="btn btn-password-toggle" type="button"
                                 data-password-toggle="Password"
                                 aria-label="Afficher le mot de passe"
                                 title="Afficher le mot de passe">
-                            <i class="bi bi-eye"></i>
+                            <i class="ti-icon ti-eye"></i>
                         </button>
                     </div>
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
 
-                <div class="d-flex align-items-center justify-content-between mb-4"
-                     data-aos="fade-up" data-aos-delay="240">
+                <div class="d-flex align-items-center justify-content-between mb-4">
                     <div class="form-check mb-0">
                         <input asp-for="RememberMe" class="form-check-input" />
                         <label asp-for="RememberMe" class="form-check-label small"></label>
                     </div>
-                    <span class="small text-muted"><i class="bi bi-shield-check me-1"></i>Connexion chiffrée</span>
+                    <span class="small text-muted"><i class="ti-icon ti-shield-check me-1"></i>Connexion chiffrée</span>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-glow w-100 py-2"
-                        data-aos="fade-up" data-aos-delay="300">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                <button type="submit" class="btn btn-primary btn-glow w-100 py-2">
+                    <i class="ti-icon ti-login me-2"></i>Se connecter
                 </button>
             </form>
 
-            <div class="auth-trust" data-aos="fade-up" data-aos-delay="360">
-                <span><i class="bi bi-lightning-charge-fill"></i> Support réactif</span>
-                <span><i class="bi bi-graph-up-arrow"></i> Suivi complet</span>
+            <div class="auth-trust">
+                <span><i class="ti-icon ti-bolt-filled"></i> Support réactif</span>
+                <span><i class="ti-icon ti-chart-line"></i> Suivi complet</span>
             </div>
 
-            <p class="auth-switch" data-aos="fade-up" data-aos-delay="400">
+            <p class="auth-switch">
                 Pas encore de compte ? <a asp-controller="Account" asp-action="Register">S'inscrire</a>
             </p>
         </div>

@@ -1,15 +1,17 @@
 @model ReclamationStatus
 @{
-    var (label, cssClass) = Model switch
+    var (label, cssClass, statusKey, iconClass) = Model switch
     {
-        ReclamationStatus.PasEncoreTraitee => ("Pas encore traitée", "status-pending"),
-        ReclamationStatus.EnCoursDeTraitement => ("En cours de traitement", "status-progress"),
-        ReclamationStatus.Resolue => ("Résolue", "status-resolved"),
-        ReclamationStatus.PasDeSolution => ("Pas de solution", "status-neutral"),
-        ReclamationStatus.Approuvee => ("Approuvée", "status-resolved"),
-        ReclamationStatus.Desapprouvee => ("Désapprouvée", "status-pending"),
-        ReclamationStatus.Cloturee => ("Clôturée", "status-neutral"),
-        _ => (Model.ToString(), "status-neutral")
+        ReclamationStatus.PasEncoreTraitee => ("Pas encore traitée", "status-pending", "pending", "ti-hourglass"),
+        ReclamationStatus.EnCoursDeTraitement => ("En cours de traitement", "status-progress", "progress", "ti-settings"),
+        ReclamationStatus.Resolue => ("Résolue", "status-resolved", "resolved", "ti-circle-check"),
+        ReclamationStatus.PasDeSolution => ("Pas de solution", "status-neutral", "closed", "ti-alert-circle"),
+        ReclamationStatus.Approuvee => ("Approuvée", "status-resolved", "resolved", "ti-circle-check"),
+        ReclamationStatus.Desapprouvee => ("Désapprouvée", "status-danger", "danger", "ti-circle-x"),
+        ReclamationStatus.Cloturee => ("Clôturée", "status-neutral", "closed", "ti-archive"),
+        _ => (Model.ToString(), "status-neutral", "closed", "ti-circle")
     };
 }
-<span class="status-badge @cssClass">@label</span>
+<span class="status-badge @cssClass" data-status="@statusKey">
+    <i class="ti-icon @iconClass" aria-hidden="true"></i><span class="hd-status-label">@label</span>
+</span>

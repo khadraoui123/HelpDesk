@@ -6,12 +6,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace technicien</span>
             <h1 class="page-title">Réclamations disponibles</h1>
             <p class="page-subtitle">Prenez en charge les demandes en attente d'un technicien.</p>
         </div>
         <a class="btn btn-outline-secondary" asp-controller="Technician" asp-action="MyReclamations">
-            <i class="bi bi-arrow-left me-2"></i>Mes réclamations
+            <i class="ti-icon ti-arrow-left me-2"></i>Mes réclamations
         </a>
     </div>
 
@@ -21,7 +20,7 @@
                 <h2>File d'attente</h2>
                 <p>@Model.Count() réclamation(s) disponible(s).</p>
             </div>
-            <span class="badge-role"><i class="bi bi-hourglass-split me-1"></i>@Model.Count()</span>
+            <span class="badge-role"><i class="ti-icon ti-hourglass me-1"></i>@Model.Count()</span>
         </div>
 
         <div class="table-responsive">
@@ -54,7 +53,7 @@
                                         <form asp-controller="Technician" asp-action="Claim" asp-route-id="@item.Id" method="post"
                                               data-confirm="Prendre en charge la réclamation @item.Code ?">
                                             <button type="submit" class="btn btn-sm btn-primary">
-                                                <i class="bi bi-person-plus me-1"></i>Prendre en charge
+                                                <i class="ti-icon ti-user-plus me-1"></i>Prendre en charge
                                             </button>
                                         </form>
                                     </div>
@@ -67,7 +66,7 @@
                         <tr>
                             <td colspan="7">
                                 <div class="empty-state">
-                                    <span class="empty-icon"><i class="bi bi-check2-circle"></i></span>
+                                    <span class="empty-icon"><i class="ti-icon ti-circle-check"></i></span>
                                     <h3 class="h6 mt-3 mb-1">Tout est à jour</h3>
                                     <p class="text-muted small mb-0">Aucune réclamation n'attend de technicien pour le moment.</p>
                                 </div>

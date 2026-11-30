@@ -32,6 +32,22 @@ appsettings.Local.json
 appsettings.*.local.json
 secrets.json
 
+## User uploads
+wwwroot/uploads/requests/*
+!wwwroot/uploads/requests/.gitkeep
+
 ## OS files
 .DS_Store
 Thumbs.db
+
+## Agent and design-tooling artifacts
+.agents/
+.impeccable/
+.opencode/
+inspiration/
+motionsites-web-builder/
+node_modules/
+package.json
+pnpm-lock.yaml
+skills-lock.json
+weblologo.png

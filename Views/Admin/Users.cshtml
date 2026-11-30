@@ -7,12 +7,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Administration</span>
-            <h1 class="page-title">Manage Users</h1>
+            <h1 class="page-title">Gérer les utilisateurs</h1>
             <p class="page-subtitle">Consultez les comptes, modifiez leurs informations et leurs rôles.</p>
         </div>
         <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Dashboard">
-            <i class="bi bi-arrow-left me-2"></i>Retour au tableau de bord
+            <i class="ti-icon ti-arrow-left me-2"></i>Retour au tableau de bord
         </a>
     </div>
 
@@ -22,7 +21,7 @@
                 <h2>Tous les utilisateurs</h2>
                 <p>@Model.Count() compte(s) enregistré(s).</p>
             </div>
-            <span class="badge-role"><i class="bi bi-people me-1"></i>@Model.Count()</span>
+            <span class="badge-role"><i class="ti-icon ti-users me-1"></i>@Model.Count()</span>
         </div>
 
         <div class="table-responsive">
@@ -47,7 +46,7 @@
                                 @if (item.Role.Contains("Technicien", StringComparison.OrdinalIgnoreCase))
                                 {
                                     <span class="rating-average">
-                                        <i class="bi bi-star-fill rating-star-on me-1"></i>
+                                        <i class="ti-icon ti-star-filled rating-star-on me-1"></i>
                                         @item.User.AverageRating.ToString("0.0") / 5
                                     </span>
                                 }
@@ -60,14 +59,14 @@
                                 <div class="d-flex flex-wrap justify-content-end gap-1">
                                     <a class="btn btn-sm btn-outline-primary" title="Modifier"
                                        asp-controller="Admin" asp-action="EditUser" asp-route-id="@item.User.Id">
-                                        <i class="bi bi-pencil me-1"></i>Edit
+                                        <i class="ti-icon ti-pencil me-1"></i>Modifier
                                     </a>
 
                                     @if (item.User.Id == currentUserId)
                                     {
                                         <button type="button" class="btn btn-sm btn-outline-secondary" disabled
                                                 title="Vous ne pouvez pas supprimer votre propre compte">
-                                            <i class="bi bi-trash me-1"></i>Delete
+                                            <i class="ti-icon ti-trash me-1"></i>Supprimer
                                         </button>
                                     }
                                     else
@@ -76,7 +75,7 @@
                                               method="post"
                                               data-confirm="Supprimer définitivement ce compte ?">
                                             <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
-                                                <i class="bi bi-trash me-1"></i>Delete
+                                                <i class="ti-icon ti-trash me-1"></i>Supprimer
                                             </button>
                                         </form>
                                     }

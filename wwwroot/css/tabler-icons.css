@@ -1,0 +1,82 @@
+/* Generated from @tabler/icons 3.53.0 -- icons are served locally and inherit currentColor. */
+.ti-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.ti-alert-circle { -webkit-mask-image: url('/img/tabler/alert-circle.svg'); mask-image: url('/img/tabler/alert-circle.svg'); }
+.ti-alert-triangle { -webkit-mask-image: url('/img/tabler/alert-triangle.svg'); mask-image: url('/img/tabler/alert-triangle.svg'); }
+.ti-archive { -webkit-mask-image: url('/img/tabler/archive.svg'); mask-image: url('/img/tabler/archive.svg'); }
+.ti-arrow-left { -webkit-mask-image: url('/img/tabler/arrow-left.svg'); mask-image: url('/img/tabler/arrow-left.svg'); }
+.ti-bell { -webkit-mask-image: url('/img/tabler/bell.svg'); mask-image: url('/img/tabler/bell.svg'); }
+.ti-bolt-filled { -webkit-mask-image: url('/img/tabler/bolt-filled.svg'); mask-image: url('/img/tabler/bolt-filled.svg'); }
+.ti-broadcast { -webkit-mask-image: url('/img/tabler/broadcast.svg'); mask-image: url('/img/tabler/broadcast.svg'); }
+.ti-bulb { -webkit-mask-image: url('/img/tabler/bulb.svg'); mask-image: url('/img/tabler/bulb.svg'); }
+.ti-chart-line { -webkit-mask-image: url('/img/tabler/chart-line.svg'); mask-image: url('/img/tabler/chart-line.svg'); }
+.ti-chart-pie { -webkit-mask-image: url('/img/tabler/chart-pie.svg'); mask-image: url('/img/tabler/chart-pie.svg'); }
+.ti-check { -webkit-mask-image: url('/img/tabler/check.svg'); mask-image: url('/img/tabler/check.svg'); }
+.ti-circle { -webkit-mask-image: url('/img/tabler/circle.svg'); mask-image: url('/img/tabler/circle.svg'); }
+.ti-circle-check { -webkit-mask-image: url('/img/tabler/circle-check.svg'); mask-image: url('/img/tabler/circle-check.svg'); }
+.ti-circle-half { -webkit-mask-image: url('/img/tabler/circle-half.svg'); mask-image: url('/img/tabler/circle-half.svg'); }
+.ti-circle-plus { -webkit-mask-image: url('/img/tabler/circle-plus.svg'); mask-image: url('/img/tabler/circle-plus.svg'); }
+.ti-circle-x { -webkit-mask-image: url('/img/tabler/circle-x.svg'); mask-image: url('/img/tabler/circle-x.svg'); }
+.ti-clipboard-check { -webkit-mask-image: url('/img/tabler/clipboard-check.svg'); mask-image: url('/img/tabler/clipboard-check.svg'); }
+.ti-clipboard-data { -webkit-mask-image: url('/img/tabler/clipboard-data.svg'); mask-image: url('/img/tabler/clipboard-data.svg'); }
+.ti-clipboard-x { -webkit-mask-image: url('/img/tabler/clipboard-x.svg'); mask-image: url('/img/tabler/clipboard-x.svg'); }
+.ti-eye { -webkit-mask-image: url('/img/tabler/eye.svg'); mask-image: url('/img/tabler/eye.svg'); }
+.ti-eye-closed { -webkit-mask-image: url('/img/tabler/eye-closed.svg'); mask-image: url('/img/tabler/eye-closed.svg'); }
+.ti-file-spreadsheet { -webkit-mask-image: url('/img/tabler/file-spreadsheet.svg'); mask-image: url('/img/tabler/file-spreadsheet.svg'); }
+.ti-file-text { -webkit-mask-image: url('/img/tabler/file-text.svg'); mask-image: url('/img/tabler/file-text.svg'); }
+.ti-file-type-pdf { -webkit-mask-image: url('/img/tabler/file-type-pdf.svg'); mask-image: url('/img/tabler/file-type-pdf.svg'); }
+.ti-filter { -webkit-mask-image: url('/img/tabler/filter.svg'); mask-image: url('/img/tabler/filter.svg'); }
+.ti-home { -webkit-mask-image: url('/img/tabler/home.svg'); mask-image: url('/img/tabler/home.svg'); }
+.ti-hourglass { -webkit-mask-image: url('/img/tabler/hourglass.svg'); mask-image: url('/img/tabler/hourglass.svg'); }
+.ti-id-badge { -webkit-mask-image: url('/img/tabler/id-badge.svg'); mask-image: url('/img/tabler/id-badge.svg'); }
+.ti-inbox { -webkit-mask-image: url('/img/tabler/inbox.svg'); mask-image: url('/img/tabler/inbox.svg'); }
+.ti-info-circle { -webkit-mask-image: url('/img/tabler/info-circle.svg'); mask-image: url('/img/tabler/info-circle.svg'); }
+.ti-layout-grid { -webkit-mask-image: url('/img/tabler/layout-grid.svg'); mask-image: url('/img/tabler/layout-grid.svg'); }
+.ti-layout-sidebar { -webkit-mask-image: url('/img/tabler/layout-sidebar.svg'); mask-image: url('/img/tabler/layout-sidebar.svg'); }
+.ti-list-check { -webkit-mask-image: url('/img/tabler/list-check.svg'); mask-image: url('/img/tabler/list-check.svg'); }
+.ti-lock { -webkit-mask-image: url('/img/tabler/lock.svg'); mask-image: url('/img/tabler/lock.svg'); }
+.ti-lock-filled { -webkit-mask-image: url('/img/tabler/lock-filled.svg'); mask-image: url('/img/tabler/lock-filled.svg'); }
+.ti-login { -webkit-mask-image: url('/img/tabler/login.svg'); mask-image: url('/img/tabler/login.svg'); }
+.ti-logout { -webkit-mask-image: url('/img/tabler/logout.svg'); mask-image: url('/img/tabler/logout.svg'); }
+.ti-mail { -webkit-mask-image: url('/img/tabler/mail.svg'); mask-image: url('/img/tabler/mail.svg'); }
+.ti-mail-filled { -webkit-mask-image: url('/img/tabler/mail-filled.svg'); mask-image: url('/img/tabler/mail-filled.svg'); }
+.ti-mail-opened { -webkit-mask-image: url('/img/tabler/mail-opened.svg'); mask-image: url('/img/tabler/mail-opened.svg'); }
+.ti-menu-2 { -webkit-mask-image: url('/img/tabler/menu-2.svg'); mask-image: url('/img/tabler/menu-2.svg'); }
+.ti-message { -webkit-mask-image: url('/img/tabler/message.svg'); mask-image: url('/img/tabler/message.svg'); }
+.ti-message-circle { -webkit-mask-image: url('/img/tabler/message-circle.svg'); mask-image: url('/img/tabler/message-circle.svg'); }
+.ti-moon-stars { -webkit-mask-image: url('/img/tabler/moon-stars.svg'); mask-image: url('/img/tabler/moon-stars.svg'); }
+.ti-pencil { -webkit-mask-image: url('/img/tabler/pencil.svg'); mask-image: url('/img/tabler/pencil.svg'); }
+.ti-plus { -webkit-mask-image: url('/img/tabler/plus.svg'); mask-image: url('/img/tabler/plus.svg'); }
+.ti-refresh { -webkit-mask-image: url('/img/tabler/refresh.svg'); mask-image: url('/img/tabler/refresh.svg'); }
+.ti-rotate-clockwise { -webkit-mask-image: url('/img/tabler/rotate-clockwise.svg'); mask-image: url('/img/tabler/rotate-clockwise.svg'); }
+.ti-send { -webkit-mask-image: url('/img/tabler/send.svg'); mask-image: url('/img/tabler/send.svg'); }
+.ti-settings { -webkit-mask-image: url('/img/tabler/settings.svg'); mask-image: url('/img/tabler/settings.svg'); }
+.ti-shield-check { -webkit-mask-image: url('/img/tabler/shield-check.svg'); mask-image: url('/img/tabler/shield-check.svg'); }
+.ti-shield-lock { -webkit-mask-image: url('/img/tabler/shield-lock.svg'); mask-image: url('/img/tabler/shield-lock.svg'); }
+.ti-square-plus { -webkit-mask-image: url('/img/tabler/square-plus.svg'); mask-image: url('/img/tabler/square-plus.svg'); }
+.ti-star { -webkit-mask-image: url('/img/tabler/star.svg'); mask-image: url('/img/tabler/star.svg'); }
+.ti-star-filled { -webkit-mask-image: url('/img/tabler/star-filled.svg'); mask-image: url('/img/tabler/star-filled.svg'); }
+.ti-sun { -webkit-mask-image: url('/img/tabler/sun.svg'); mask-image: url('/img/tabler/sun.svg'); }
+.ti-thumb-down { -webkit-mask-image: url('/img/tabler/thumb-down.svg'); mask-image: url('/img/tabler/thumb-down.svg'); }
+.ti-thumb-up { -webkit-mask-image: url('/img/tabler/thumb-up.svg'); mask-image: url('/img/tabler/thumb-up.svg'); }
+.ti-tools { -webkit-mask-image: url('/img/tabler/tools.svg'); mask-image: url('/img/tabler/tools.svg'); }
+.ti-trash { -webkit-mask-image: url('/img/tabler/trash.svg'); mask-image: url('/img/tabler/trash.svg'); }
+.ti-user { -webkit-mask-image: url('/img/tabler/user.svg'); mask-image: url('/img/tabler/user.svg'); }
+.ti-user-check { -webkit-mask-image: url('/img/tabler/user-check.svg'); mask-image: url('/img/tabler/user-check.svg'); }
+.ti-user-circle { -webkit-mask-image: url('/img/tabler/user-circle.svg'); mask-image: url('/img/tabler/user-circle.svg'); }
+.ti-user-cog { -webkit-mask-image: url('/img/tabler/user-cog.svg'); mask-image: url('/img/tabler/user-cog.svg'); }
+.ti-user-plus { -webkit-mask-image: url('/img/tabler/user-plus.svg'); mask-image: url('/img/tabler/user-plus.svg'); }
+.ti-users { -webkit-mask-image: url('/img/tabler/users.svg'); mask-image: url('/img/tabler/users.svg'); }
+.ti-x { -webkit-mask-image: url('/img/tabler/x.svg'); mask-image: url('/img/tabler/x.svg'); }

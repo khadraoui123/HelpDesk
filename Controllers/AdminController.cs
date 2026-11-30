@@ -16,6 +16,7 @@ public class AdminController : Controller
     private readonly AppDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly RoleManager<IdentityRole> _roleManager;
+    private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly INotificationService _notificationService;
     private readonly IExportService _exportService;
 
@@ -23,12 +24,14 @@ public class AdminController : Controller
         AppDbContext context,
         UserManager<ApplicationUser> userManager,
         RoleManager<IdentityRole> roleManager,
+        SignInManager<ApplicationUser> signInManager,
         INotificationService notificationService,
         IExportService exportService)
     {
         _context = context;
         _userManager = userManager;
         _roleManager = roleManager;
+        _signInManager = signInManager;
         _notificationService = notificationService;
         _exportService = exportService;
     }
@@ -162,12 +165,7 @@ public class AdminController : Controller
             return NotFound();
         }
 
-        if (user.Id == _userManager.GetUserId(User) && model.Role != "Admin")
-        {
-            ModelState.AddModelError(nameof(model.Role),
-                "Vous ne pouvez pas retirer votre propre rôle administrateur.");
-            return View(model);
-        }
+        var isCurrentUser = user.Id == _userManager.GetUserId(User);
 
         var newEmail = model.Email.Trim();
         user.FullName = model.FullName.Trim();
@@ -205,7 +203,30 @@ public class AdminController : Controller
             }
         }
 
-        TempData["SuccessMessage"] = $"L'utilisateur {user.FullName} a été mis à jour.";
+        // Role claims are baked into the auth cookie. Changing the security stamp makes
+        // stale cookies invalid on the next request, so the new role really takes effect.
+        var stampResult = await _userManager.UpdateSecurityStampAsync(user);
+        if (!stampResult.Succeeded)
+        {
+            AddIdentityErrors(stampResult);
+            return View(model);
+        }
+
+        if (isCurrentUser)
+        {
+            await _signInManager.RefreshSignInAsync(user);
+        }
+
+        var sessionNote = isCurrentUser
+            ? " Votre session utilise maintenant votre nouveau rôle."
+            : " L'utilisateur devra se reconnecter pour utiliser son nouveau rôle.";
+        TempData["SuccessMessage"] = $"L'utilisateur {user.FullName} a été mis à jour.{sessionNote}";
+
+        if (isCurrentUser && model.Role != "Admin")
+        {
+            return RedirectToRoleDashboard(model.Role);
+        }
+
         return RedirectToAction(nameof(Users));
     }
 
@@ -368,6 +389,14 @@ public class AdminController : Controller
                       orderby user.FullName
                       select user).ToListAsync();
     }
+
+    private IActionResult RedirectToRoleDashboard(string role) => role switch
+    {
+        "Admin" => RedirectToAction("Dashboard", "Admin"),
+        "Technicien" => RedirectToAction("Dashboard", "Technician"),
+        "Utilisateur" => RedirectToAction("Dashboard", "User"),
+        _ => RedirectToAction("Index", "Home")
+    };
 
     private void AddIdentityErrors(IdentityResult result)
     {

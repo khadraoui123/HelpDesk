@@ -7,6 +7,10 @@
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     var isLandingPage = string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase)
                         && string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+    var isDashboard = string.Equals(currentAction, "Dashboard", StringComparison.OrdinalIgnoreCase)
+                      && (string.Equals(currentController, "User", StringComparison.OrdinalIgnoreCase)
+                          || string.Equals(currentController, "Technician", StringComparison.OrdinalIgnoreCase)
+                          || string.Equals(currentController, "Admin", StringComparison.OrdinalIgnoreCase));
     var isSignedIn = SignInManager.IsSignedIn(User);
     var currentUser = isSignedIn ? await UserManager.GetUserAsync(User) : null;
     var displayName = string.IsNullOrWhiteSpace(currentUser?.FullName)
@@ -17,13 +21,6 @@
         : User.IsInRole("Technicien")
             ? "Technicien"
             : "Utilisateur";
-    var roleClass = !isSignedIn
-        ? "role-guest"
-        : User.IsInRole("Admin")
-            ? "role-admin"
-            : User.IsInRole("Technicien")
-                ? "role-technician"
-                : "role-user";
     var initials = string.Concat(displayName
         .Split(' ', StringSplitOptions.RemoveEmptyEntries)
         .Take(2)
@@ -37,24 +34,52 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1115" />
+    <meta name="text-scale" content="scale" />
     <meta name="description" content="HelpDesk - Plateforme de gestion des réclamations et du support technique." />
+    <link rel="icon" type="image/png" href="~/favicon.png" asp-append-version="true" />
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" asp-append-version="true" />
     <title>@ViewData["Title"] - HelpDesk</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        // Dark is the only appearance. Resolve language before the first paint
+        // and drop any stale light-mode preference from earlier sessions.
+        (function () {
+            var lang = "fr";
+            try {
+                lang = localStorage.getItem("hdLang") || lang;
+                localStorage.removeItem("hdTheme");
+            } catch (error) { }
+            lang = lang === "en" ? "en" : "fr";
+            document.documentElement.setAttribute("data-theme", "dark");
+            document.documentElement.setAttribute("data-bs-theme", "dark");
+            document.documentElement.setAttribute("data-lang", lang);
+            document.documentElement.setAttribute("lang", lang);
+            document.documentElement.setAttribute("style", "color-scheme:dark");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) {
+                meta.setAttribute("content", "#0f1115");
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    @if (!isLandingPage && !isAuthPage)
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/core@1.7.5/dist/css/tabler.min.css" />
+    }
+    <link rel="stylesheet" href="~/css/tabler-icons.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth-loader.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
 </head>
-<body class="@(isAuthPage ? "auth-page" : isLandingPage ? "landing-page-body" : "app-page") @roleClass">
+<body class="@(isAuthPage ? "auth-page" : isLandingPage ? "landing-page-body" : "app-page") @(!isLandingPage && !isAuthPage ? "dashboard-page" : "")">
+    <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
 
     @if (isLandingPage)
     {
         <!-- Public landing page: no sidebar, no dashboard navbar, no auth shell. -->
-        <main class="landing-page">
+        <main id="mainContent" class="landing-page">
             @RenderBody()
         </main>
     }
@@ -63,13 +88,14 @@
         <div class="auth-shell">
             <header class="auth-topbar">
                 <a class="auth-brand" asp-controller="Home" asp-action="Index">
-                    <span class="brand-mark"><i class="bi bi-headset"></i></span>
+                    <span class="brand-mark"><img src="~/img/weblogo.png" alt="" /></span>
                     <span>Help<span class="brand-accent">Desk</span></span>
                 </a>
                 <span class="d-none d-sm-inline text-muted small">Votre espace de support</span>
+                <div class="ms-auto"><partial name="_Preferences" /></div>
             </header>
 
-            <main class="auth-content">
+            <main id="mainContent" class="auth-content">
                 @RenderBody()
             </main>
 
@@ -86,7 +112,7 @@
             </aside>
 
             <div class="offcanvas offcanvas-start app-sidebar-offcanvas d-lg-none" tabindex="-1" id="appSidebar" aria-label="Menu principal">
-                <button type="button" class="btn-close btn-close-white offcanvas-close" data-bs-dismiss="offcanvas" aria-label="Fermer le menu"></button>
+                <button type="button" class="btn-close offcanvas-close" data-bs-dismiss="offcanvas" aria-label="Fermer le menu"></button>
                 <partial name="_Sidebar" />
             </div>
 
@@ -97,28 +123,29 @@
                             <button class="btn app-icon-btn d-lg-none" type="button"
                                     data-bs-toggle="offcanvas" data-bs-target="#appSidebar"
                                     aria-controls="appSidebar" aria-label="Ouvrir le menu">
-                                <i class="bi bi-list fs-5"></i>
+                                <i class="ti-icon ti-menu-2 fs-5" aria-hidden="true"></i>
                             </button>
 
                             <button id="sidebarToggle" class="btn app-icon-btn d-none d-lg-inline-flex"
                                     type="button" aria-label="Réduire ou afficher le menu"
                                     aria-pressed="false" title="Réduire / afficher le menu">
-                                <i class="bi bi-layout-sidebar-inset"></i>
+                                <i class="ti-icon ti-layout-sidebar" aria-hidden="true"></i>
                             </button>
 
-                            <div class="d-none d-md-block">
-                                <span class="topbar-eyebrow">Espace de travail</span>
-                                <h1 class="h6 mb-0 fw-semibold">@ViewData["Title"]</h1>
+                            <div class="d-none d-lg-block">
+                                <span class="topbar-title fw-semibold">@ViewData["Title"]</span>
                             </div>
 
                             <div class="ms-auto d-flex align-items-center gap-3">
+                                <partial name="_Preferences" />
+
                                 @if (isSignedIn)
                                 {
                                     <div class="dropdown notification-dropdown" data-bs-auto-close="outside">
                                         <button id="notificationBell" class="btn app-icon-btn position-relative"
                                                 type="button" data-bs-toggle="dropdown"
                                                 aria-expanded="false" aria-label="Notifications">
-                                            <i class="bi bi-bell fs-5"></i>
+                                            <i class="ti-icon ti-bell fs-5" aria-hidden="true"></i>
                                             <span id="notificationBadge"
                                                   class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
                                                 0
@@ -128,7 +155,7 @@
                                             class="dropdown-menu dropdown-menu-end app-dropdown notification-menu"
                                             aria-labelledby="notificationBell">
                                             <li class="notification-menu-header">
-                                                <span><i class="bi bi-bell me-2"></i>Notifications</span>
+                                                <span><i class="ti-icon ti-bell me-2"></i>Notifications</span>
                                                 <button id="markAllRead" type="button"
                                                         class="btn btn-link btn-sm p-0">
                                                     Tout marquer comme lu
@@ -145,7 +172,8 @@
 
                                     <div class="dropdown">
                                         <button class="user-menu dropdown-toggle" type="button"
-                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                data-bs-toggle="dropdown" aria-expanded="false"
+                                                aria-label="Compte utilisateur">
                                             <span class="avatar">@initials</span>
                                             <span class="d-flex flex-column text-start lh-sm">
                                                 <span class="fw-semibold small text-truncate user-name">@displayName</span>
@@ -155,14 +183,14 @@
                                         <ul class="dropdown-menu dropdown-menu-end app-dropdown">
                                             <li>
                                                 <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
-                                                    <i class="bi bi-person-circle me-2"></i>Mon profil
+                                                    <i class="ti-icon ti-user-circle me-2"></i>Mon profil
                                                 </a>
                                             </li>
                                             @if (User.IsInRole("Admin"))
                                             {
                                                 <li>
                                                     <a class="dropdown-item" asp-controller="Admin" asp-action="Dashboard">
-                                                        <i class="bi bi-shield-lock me-2"></i>Admin Panel
+                                                        <i class="ti-icon ti-shield-lock me-2" aria-hidden="true"></i>Administration
                                                     </a>
                                                 </li>
                                             }
@@ -170,7 +198,7 @@
                                             <li>
                                                 <form asp-controller="Account" asp-action="Logout" method="post">
                                                     <button type="submit" class="dropdown-item">
-                                                        <i class="bi bi-box-arrow-right me-2"></i>Déconnexion
+                                                        <i class="ti-icon ti-logout me-2"></i>Déconnexion
                                                     </button>
                                                 </form>
                                             </li>
@@ -183,7 +211,7 @@
                                         Se connecter
                                     </a>
                                     <a class="btn btn-sm btn-primary" asp-controller="Account" asp-action="Register">
-                                        <i class="bi bi-person-plus me-1 d-none d-sm-inline"></i>S'inscrire
+                                        <i class="ti-icon ti-user-plus me-1 d-none d-sm-inline"></i>S'inscrire
                                     </a>
                                 }
                             </div>
@@ -191,13 +219,39 @@
                     </div>
                 </header>
 
-                <main class="app-content">
-                    @if (TempData["SuccessMessage"] is string successMessage)
+                <main id="mainContent" class="app-content">
+                    @if (TempData["CreatedRequestCode"] is string createdRequestCode)
+                    {
+                        <div class="container-fluid px-3 px-lg-4 pt-4">
+                            <div class="hd-success-card" data-hd-success role="status" aria-live="polite" aria-atomic="true">
+                                <span class="hd-success-card__icon" data-hd-success-icon aria-hidden="true">
+                                    <i class="ti-icon ti-check"></i>
+                                </span>
+                                <span class="hd-success-card__body">
+                                    <strong class="hd-success-card__title">Demande envoyée</strong>
+                                    <span class="hd-success-card__message" data-hd-success-message data-i18n-skip
+                                          data-fr="Votre demande @createdRequestCode a été créée avec succès."
+                                          data-en="Your request @createdRequestCode was created successfully.">
+                                        Votre demande @createdRequestCode a été créée avec succès.
+                                    </span>
+                                </span>
+                                <button type="button" class="btn-close hd-success-card__dismiss"
+                                        data-hd-success-dismiss aria-label="Fermer"></button>
+                            </div>
+                            <noscript>
+                                <div class="alert alert-success mb-0">
+                                    <i class="ti-icon ti-circle-check me-2"></i>
+                                    Votre demande @createdRequestCode a été créée avec succès.
+                                </div>
+                            </noscript>
+                        </div>
+                    }
+                    else if (TempData["SuccessMessage"] is string successMessage)
                     {
                         <div class="container-fluid px-3 px-lg-4 pt-4">
                             <div class="alert alert-success alert-dismissible fade show hd-flash"
                                  data-hd-flash="success" data-hd-message="@successMessage" role="alert">
-                                <i class="bi bi-check-circle me-2"></i>@successMessage
+                                <i class="ti-icon ti-circle-check me-2"></i>@successMessage
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
                             </div>
                         </div>
@@ -207,7 +261,7 @@
                         <div class="container-fluid px-3 px-lg-4 pt-4">
                             <div class="alert alert-danger alert-dismissible fade show hd-flash"
                                  data-hd-flash="error" data-hd-message="@errorMessage" role="alert">
-                                <i class="bi bi-exclamation-triangle me-2"></i>@errorMessage
+                                <i class="ti-icon ti-alert-triangle me-2"></i>@errorMessage
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
                             </div>
                         </div>
@@ -232,27 +286,36 @@
              aria-live="polite" aria-atomic="true"></div>
     }
 
-    <div id="hdBootSkeleton" class="hd-skeleton-veil" aria-hidden="true">
-        <div class="hd-skeleton-card">
-            <div class="hd-skeleton-line w-75"></div>
-            <div class="hd-skeleton-line w-100"></div>
-            <div class="hd-skeleton-line w-50"></div>
-        </div>
-    </div>
+    <div id="hdStatusAnnouncer" class="visually-hidden" role="status"
+         aria-live="polite" aria-atomic="true"></div>
 
-    <div class="hd-loader" aria-hidden="true">
-        <div class="text-center">
-            <div class="hd-spinner"></div>
-            <p class="mt-3 mb-0 fw-semibold">Traitement en cours…</p>
+    <!-- Adapted from the Uiverse eye loader by mobinkakei; see wwwroot/css/auth-loader.css. -->
+    <div class="hd-login-loader" data-hd-login-loader hidden role="status" aria-live="polite" aria-busy="false">
+        <div class="hd-login-loader__panel" data-hd-login-loader-panel>
+            <span class="hd-login-loader__eye" aria-hidden="true">
+                <span class="hd-login-loader__eye-part" data-hd-loader-eye></span>
+                <span class="hd-login-loader__eye-part" data-hd-loader-eye></span>
+            </span>
+            <p class="hd-login-loader__text" data-hd-loader-text data-i18n-skip>Connexion en cours…</p>
         </div>
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@@8.0.0/dist/browser/signalr.min.js"></script>
+    @if (isDashboard || isAuthPage || isLandingPage)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/animejs@@3.2.2/lib/anime.min.js"></script>
+    }
+    <script src="~/js/motion.js" asp-append-version="true"></script>
+    <script src="~/js/preferences.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/auth-loader.js" asp-append-version="true"></script>
+    @if (isAuthPage)
+    {
+        <script src="~/js/auth-motion.js" asp-append-version="true"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

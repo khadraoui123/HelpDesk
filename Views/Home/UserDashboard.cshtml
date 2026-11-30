@@ -12,19 +12,18 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace utilisateur</span>
-            <h1 class="page-title">Bonjour, @firstName 👋</h1>
+            <h1 class="page-title">Bonjour, @firstName</h1>
             <p class="page-subtitle">Retrouvez ici l'état de vos réclamations et créez-en de nouvelles.</p>
         </div>
         <a class="btn btn-primary" asp-controller="Reclamation" asp-action="Create">
-            <i class="bi bi-plus-lg me-2"></i>Créer une nouvelle réclamation
+            <i class="ti-icon ti-plus me-2"></i>Créer une nouvelle réclamation
         </a>
     </div>
 
     <div class="row g-4 mb-4">
         <div class="col-sm-6 col-xl-4">
             <article class="hd-card stat-card stat-card-primary">
-                <span class="stat-icon"><i class="bi bi-chat-square-text"></i></span>
+                <span class="stat-icon"><i class="ti-icon ti-message"></i></span>
                 <p class="stat-label">Total des réclamations</p>
                 <div class="stat-value">@ViewBag.TotalReclamations</div>
                 <p class="stat-hint">Toutes vos demandes confondues</p>
@@ -32,7 +31,7 @@
         </div>
         <div class="col-sm-6 col-xl-4">
             <article class="hd-card stat-card stat-card-warning">
-                <span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
+                <span class="stat-icon"><i class="ti-icon ti-hourglass"></i></span>
                 <p class="stat-label">En cours</p>
                 <div class="stat-value">@ViewBag.InProgressReclamations</div>
                 <p class="stat-hint">Prises en charge par un technicien</p>
@@ -40,7 +39,7 @@
         </div>
         <div class="col-sm-6 col-xl-4">
             <article class="hd-card stat-card stat-card-success">
-                <span class="stat-icon"><i class="bi bi-check2-circle"></i></span>
+                <span class="stat-icon"><i class="ti-icon ti-circle-check"></i></span>
                 <p class="stat-label">Résolues</p>
                 <div class="stat-value">@ViewBag.ResolvedReclamations</div>
                 <p class="stat-hint">Traitées et clôturées</p>
@@ -55,7 +54,7 @@
                 <p>Vos 5 demandes les plus récentes.</p>
             </div>
             <a class="btn btn-sm btn-outline-primary" asp-controller="Reclamation" asp-action="Index">
-                <i class="bi bi-list me-1"></i>Voir toutes mes réclamations
+                <i class="ti-icon ti-menu-2 me-1"></i>Voir toutes mes réclamations
             </a>
         </div>
 
@@ -85,7 +84,7 @@
                                 <td class="text-end">
                                     <a class="btn btn-sm btn-outline-primary"
                                        asp-controller="Reclamation" asp-action="Details" asp-route-id="@item.Id">
-                                        <i class="bi bi-eye me-1"></i>Détails
+                                        <i class="ti-icon ti-eye me-1"></i>Détails
                                     </a>
                                 </td>
                             </tr>
@@ -96,13 +95,13 @@
                         <tr>
                             <td colspan="6">
                                 <div class="empty-state">
-                                    <span class="empty-icon"><i class="bi bi-inbox"></i></span>
+                                    <span class="empty-icon"><i class="ti-icon ti-inbox"></i></span>
                                     <h3 class="h6 mt-3 mb-1">Aucune réclamation pour le moment</h3>
                                     <p class="text-muted small mb-0">
                                         Vos demandes apparaîtront ici avec leur statut dès que vous en créerez une.
                                     </p>
                                     <a class="btn btn-primary btn-sm mt-3" asp-controller="Reclamation" asp-action="Create">
-                                        <i class="bi bi-plus-lg me-1"></i>Créer une réclamation
+                                        <i class="ti-icon ti-plus me-1"></i>Créer une réclamation
                                     </a>
                                 </div>
                             </td>
@@ -113,7 +112,7 @@
         </div>
         <div class="table-footer d-flex flex-wrap justify-content-between gap-2">
             <span>@Model.Count() réclamation(s) affichée(s) sur @ViewBag.TotalReclamations</span>
-            <span><i class="bi bi-shield-check me-1"></i>Vos réclamations restent privées</span>
+            <span><i class="ti-icon ti-shield-check me-1"></i>Vos réclamations restent privées</span>
         </div>
     </section>
 </div>

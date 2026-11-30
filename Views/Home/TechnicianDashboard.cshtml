@@ -11,17 +11,16 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace technicien</span>
-            <h1 class="page-title">Bonjour, @firstName 🛠️</h1>
+            <h1 class="page-title">Bonjour, @firstName</h1>
             <p class="page-subtitle">Vue d'ensemble de toutes les réclamations déposées sur la plateforme.</p>
         </div>
-        <span class="badge-role"><i class="bi bi-broadcast me-1"></i>Supervision active</span>
+        <span class="badge-role"><i class="ti-icon ti-broadcast me-1"></i>Supervision active</span>
     </div>
 
     <div class="row g-4 mb-4">
         <div class="col-sm-6 col-xl-4">
             <article class="hd-card stat-card stat-card-primary">
-                <span class="stat-icon"><i class="bi bi-clipboard2-data"></i></span>
+                <span class="stat-icon"><i class="ti-icon ti-clipboard-data"></i></span>
                 <p class="stat-label">Total des réclamations</p>
                 <div class="stat-value">@(ViewBag.TotalReclamations ?? "—")</div>
                 <p class="stat-hint">Toutes les demandes enregistrées</p>
@@ -29,7 +28,7 @@
         </div>
         <div class="col-sm-6 col-xl-4">
             <article class="hd-card stat-card stat-card-info">
-                <span class="stat-icon"><i class="bi bi-person-plus"></i></span>
+                <span class="stat-icon"><i class="ti-icon ti-user-plus"></i></span>
                 <p class="stat-label">Non assignées</p>
                 <div class="stat-value">@(ViewBag.UnassignedReclamations ?? "—")</div>
                 <p class="stat-hint">En attente de prise en charge</p>
@@ -37,7 +36,7 @@
         </div>
         <div class="col-sm-6 col-xl-4">
             <article class="hd-card stat-card stat-card-warning">
-                <span class="stat-icon"><i class="bi bi-gear-wide-connected"></i></span>
+                <span class="stat-icon"><i class="ti-icon ti-settings"></i></span>
                 <p class="stat-label">En cours</p>
                 <div class="stat-value">@(ViewBag.InProgressReclamations ?? "—")</div>
                 <p class="stat-hint">Actuellement traitées</p>
@@ -51,7 +50,7 @@
                 <h2>Toutes les réclamations</h2>
                 <p>Demandes des utilisateurs, leur statut et les actions possibles.</p>
             </div>
-            <span class="badge-role"><i class="bi bi-list-check me-1"></i>File de traitement</span>
+            <span class="badge-role"><i class="ti-icon ti-list-check me-1"></i>File de traitement</span>
         </div>
 
         <div class="table-responsive">
@@ -76,13 +75,13 @@
                         <td class="text-end">
                             <button type="button" class="btn btn-sm btn-outline-primary" disabled
                                     title="Disponible prochainement">
-                                <i class="bi bi-gear me-1"></i>Action
+                                <i class="ti-icon ti-settings me-1"></i>Action
                             </button>
                         </td>
                     </tr>
                     <tr>
                         <td colspan="6" class="border-0 text-center text-muted small py-3">
-                            <i class="bi bi-info-circle me-1"></i>
+                            <i class="ti-icon ti-info-circle me-1"></i>
                             Aperçu de la table — les réclamations réelles s'afficheront ici.
                         </td>
                     </tr>
@@ -91,7 +90,7 @@
         </div>
         <div class="table-footer d-flex flex-wrap justify-content-between gap-2">
             <span>Liste complète des demandes</span>
-            <span><i class="bi bi-arrow-clockwise me-1"></i>Actualisation automatique à venir</span>
+            <span><i class="ti-icon ti-rotate-clockwise me-1"></i>Actualisation automatique à venir</span>
         </div>
     </section>
 </div>

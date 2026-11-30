@@ -5,7 +5,6 @@
 
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading">
-        <span class="eyebrow">Espace utilisateur</span>
         <h1 class="page-title">Modifier la réclamation</h1>
         <p class="page-subtitle">Mettez à jour les informations avant sa prise en charge par un technicien.</p>
     </div>
@@ -18,7 +17,7 @@
                         <h2>@Model.Code</h2>
                         <p class="mt-1"><partial name="_StatusBadge" model="Model.Status" /></p>
                     </div>
-                    <i class="bi bi-pencil-square fs-4 text-primary"></i>
+                    <i class="ti-icon ti-pencil fs-4 text-primary"></i>
                 </div>
                 <div class="hd-card-body">
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -53,7 +52,7 @@
 
                         <div class="d-flex flex-wrap gap-2">
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-check2-circle me-2"></i>Enregistrer les modifications
+                                <i class="ti-icon ti-circle-check me-2"></i>Enregistrer les modifications
                             </button>
                             <a class="btn btn-outline-secondary" asp-controller="Reclamation" asp-action="Index">
                                 Annuler
@@ -64,7 +63,7 @@
             </article>
 
             <div class="alert alert-warning border mt-4 mb-0">
-                <i class="bi bi-exclamation-triangle me-2"></i>
+                <i class="ti-icon ti-alert-triangle me-2"></i>
                 Une fois la réclamation en cours de traitement, la modification et la suppression ne sont plus possibles.
             </div>
         </div>

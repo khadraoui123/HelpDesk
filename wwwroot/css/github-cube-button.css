@@ -1,0 +1,69 @@
+/*
+From Uiverse.io by aguerquin - https://uiverse.io/aguerquin/pretty-bat-39
+MIT License, Copyright (c) aguerquin (Alexis Guerquin)
+*/
+
+/* HelpDesk adaptation: scoped hd-gh-* names. The cube rotation is driven by
+   github-cube-button.js because site.css globally disables CSS transitions. */
+
+.hd-gh-button {
+    --hd-gh-cube: 0;
+
+    display: flex;
+    width: fit-content;
+    height: fit-content;
+    margin: 24px auto 0;
+    border: 3px #fff solid;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.hd-gh-button:hover,
+.hd-gh-button:focus-visible {
+    border-color: #ff98a2;
+}
+
+.hd-gh-icon {
+    display: flex;
+    align-items: center;
+    padding: 10px 10px 5px 10px;
+    background-color: #fff;
+}
+
+.hd-gh-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.hd-gh-cube {
+    position: relative;
+    width: 200px;
+    height: 20px;
+    transform: rotateX(calc(var(--hd-gh-cube) * 1deg));
+    transform-style: preserve-3d;
+}
+
+.hd-gh-side {
+    position: absolute;
+    display: flex;
+    width: 200px;
+    height: 47px;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.hd-gh-front {
+    background: #222229;
+    color: #fff;
+    transform: translate3d(0, 0, 1em);
+}
+
+.hd-gh-top {
+    background: #ff98a2;
+    color: #fff;
+    transform: rotateX(-90deg) translate3d(0, 13.5px, 2em);
+}

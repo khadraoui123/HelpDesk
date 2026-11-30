@@ -1,0 +1,86 @@
+/*
+From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/tricky-duck-12
+MIT License, Copyright (c) mobinkakei (Mobeen)
+*/
+
+/* HelpDesk adaptation: scoped names only. The original loader keyframes are
+   driven by auth-loader.js through inline styles because site.css globally
+   disables CSS animations and transitions. */
+
+.hd-login-loader {
+    --hd-eye-size: 48px;
+    --hd-eye-gap: 12px;
+    --hd-eye-open: 48px;
+
+    position: fixed;
+    inset: 0;
+    z-index: 2200;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(8, 10, 14, 0.86);
+    opacity: 0;
+}
+
+.hd-login-loader[hidden] {
+    display: none !important;
+}
+
+.hd-login-loader__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 32px;
+    border: 1px solid var(--line, #2a2a2e);
+    border-radius: 18px;
+    background: rgba(17, 20, 26, 0.96);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    transform: translateY(10px) scale(0.97);
+}
+
+.hd-login-loader__eye {
+    position: relative;
+    display: block;
+    width: calc((var(--hd-eye-size) * 2) + var(--hd-eye-gap));
+    height: var(--hd-eye-open);
+}
+
+.hd-login-loader__eye-part {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: var(--hd-eye-size);
+    height: var(--hd-eye-open);
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #fff;
+    background-image: radial-gradient(circle 14px, #0d161b 100%, transparent 0);
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    will-change: height, background-position;
+}
+
+.hd-login-loader__eye-part + .hd-login-loader__eye-part {
+    left: calc(var(--hd-eye-size) + var(--hd-eye-gap));
+}
+
+.hd-login-loader__text {
+    margin: 0;
+    color: #f3efe6;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .hd-login-loader {
+        background: #080a0e;
+    }
+
+    .hd-login-loader__panel {
+        background: #11141a;
+    }
+}

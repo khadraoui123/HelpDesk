@@ -1,6 +1,7 @@
 using HelpDesk.Data;
 using HelpDesk.Models;
 using HelpDesk.Models.Enums;
+using HelpDesk.Services;
 using HelpDesk.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -14,11 +15,16 @@ public class ReclamationController : Controller
 {
     private readonly AppDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IRequestAttachmentService _attachmentService;
 
-    public ReclamationController(AppDbContext context, UserManager<ApplicationUser> userManager)
+    public ReclamationController(
+        AppDbContext context,
+        UserManager<ApplicationUser> userManager,
+        IRequestAttachmentService attachmentService)
     {
         _context = context;
         _userManager = userManager;
+        _attachmentService = attachmentService;
     }
 
     // GET: /Reclamation
@@ -51,9 +57,21 @@ public class ReclamationController : Controller
             return View(model);
         }
 
+        string? screenshotPath;
+        try
+        {
+            screenshotPath = await _attachmentService.SaveScreenshotAsync(model.Screenshot);
+        }
+        catch (InvalidDataException error)
+        {
+            ModelState.AddModelError(nameof(model.Screenshot), error.Message);
+            return View(model);
+        }
+
         var userId = _userManager.GetUserId(User);
         if (userId is null)
         {
+            await _attachmentService.DeleteAsync(screenshotPath);
             return Challenge();
         }
 
@@ -63,6 +81,8 @@ public class ReclamationController : Controller
             Titre = model.Titre.Trim(),
             Type = model.Type.Trim(),
             Description = model.Description.Trim(),
+            Logs = string.IsNullOrWhiteSpace(model.Logs) ? null : model.Logs.Trim(),
+            ScreenshotPath = screenshotPath,
             Status = ReclamationStatus.PasEncoreTraitee,
             UserId = userId,
             CreatedAt = DateTime.UtcNow
@@ -77,12 +97,14 @@ public class ReclamationController : Controller
         catch (DbUpdateException)
         {
             _context.Entry(complaint).State = EntityState.Detached;
+            await _attachmentService.DeleteAsync(screenshotPath);
             ModelState.AddModelError(string.Empty,
                 "Une erreur est survenue lors de la création de la réclamation. Veuillez réessayer.");
             return View(model);
         }
 
-        TempData["SuccessMessage"] = $"La réclamation {complaint.Code} a été créée avec succès.";
+        TempData["CreatedRequestCode"] = complaint.Code;
+        TempData["SuccessMessage"] = $"Votre demande {complaint.Code} a été créée avec succès.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -189,8 +211,10 @@ public class ReclamationController : Controller
         }
 
         var code = complaint.Code;
+        var screenshotPath = complaint.ScreenshotPath;
         _context.Reclamations.Remove(complaint);
         await _context.SaveChangesAsync();
+        await _attachmentService.DeleteAsync(screenshotPath);
 
         TempData["SuccessMessage"] = $"La réclamation {code} a été supprimée.";
         return RedirectToAction(nameof(Index));

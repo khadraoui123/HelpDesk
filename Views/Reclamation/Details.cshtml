@@ -6,12 +6,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace utilisateur</span>
             <h1 class="page-title">@Model.Code</h1>
             <p class="page-subtitle mt-2"><partial name="_StatusBadge" model="Model.Status" /></p>
         </div>
         <a class="btn btn-outline-secondary" asp-controller="Reclamation" asp-action="Index">
-            <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+            <i class="ti-icon ti-arrow-left me-2"></i>Retour à la liste
         </a>
     </div>
 
@@ -23,7 +22,7 @@
                         <h2>@Model.Titre</h2>
                         <p>Détails de la demande déposée le @Model.CreatedAt.ToString("dd/MM/yyyy à HH:mm").</p>
                     </div>
-                    <i class="bi bi-file-earmark-text fs-4 text-primary"></i>
+                    <i class="ti-icon ti-file-text fs-4 text-primary"></i>
                 </div>
                 <div class="hd-card-body">
                     <dl class="row mb-4">
@@ -50,13 +49,15 @@
                 </div>
             </article>
 
+            <partial name="_RequestEvidence" model="Model" />
+
             <article class="hd-card">
                 <div class="hd-card-header">
                     <div>
                         <h2>Actions correctives</h2>
                         <p>Interventions enregistrées par le service technique.</p>
                     </div>
-                    <i class="bi bi-tools fs-4 text-primary"></i>
+                    <i class="ti-icon ti-tools fs-4 text-primary"></i>
                 </div>
                 <div class="hd-card-body">
                     @if (Model.CorrectiveActions.Any())
@@ -71,7 +72,7 @@
                                     </div>
                                     <p class="text-muted small mb-1">@action.Description</p>
                                     <span class="text-muted small">
-                                        <i class="bi bi-person me-1"></i>@action.Technician?.FullName
+                                        <i class="ti-icon ti-user me-1"></i>@action.Technician?.FullName
                                     </span>
                                 </div>
                             }
@@ -80,7 +81,7 @@
                     else
                     {
                         <div class="alert alert-light border mb-0">
-                            <i class="bi bi-info-circle me-2"></i>
+                            <i class="ti-icon ti-info-circle me-2"></i>
                             Aucune action corrective n'a encore été enregistrée pour cette réclamation.
                         </div>
                     }
@@ -102,31 +103,31 @@
                         if (Model.IsApproved == true)
                         {
                             <div class="alert alert-success mb-3">
-                                <i class="bi bi-hand-thumbs-up me-2"></i>Vous avez approuvé cette résolution.
+                                <i class="ti-icon ti-thumb-up me-2"></i>Vous avez approuvé cette résolution.
                             </div>
                         }
                         else if (Model.IsApproved == false)
                         {
                             <div class="alert alert-danger mb-3">
-                                <i class="bi bi-hand-thumbs-down me-2"></i>Vous avez rejeté cette résolution.
+                                <i class="ti-icon ti-thumb-down me-2"></i>Vous avez rejeté cette résolution.
                             </div>
                         }
                         else
                         {
                             <div class="alert alert-info mb-3">
-                                <i class="bi bi-hourglass-split me-2"></i>En attente de votre décision.
+                                <i class="ti-icon ti-hourglass me-2"></i>En attente de votre décision.
                             </div>
                         }
 
                         <div class="d-grid gap-2">
                             <form asp-controller="Reclamation" asp-action="Approve" asp-route-id="@Model.Id" method="post">
                                 <button type="submit" class="btn btn-success w-100">
-                                    <i class="bi bi-hand-thumbs-up me-2"></i>Approuver
+                                    <i class="ti-icon ti-thumb-up me-2"></i>Approuver
                                 </button>
                             </form>
                             <form asp-controller="Reclamation" asp-action="Reject" asp-route-id="@Model.Id" method="post">
                                 <button type="submit" class="btn btn-outline-danger w-100">
-                                    <i class="bi bi-hand-thumbs-down me-2"></i>Rejeter
+                                    <i class="ti-icon ti-thumb-down me-2"></i>Rejeter
                                 </button>
                             </form>
                         </div>
@@ -134,7 +135,7 @@
                     else
                     {
                         <div class="alert alert-light border mb-0">
-                            <i class="bi bi-lock me-2"></i>
+                            <i class="ti-icon ti-lock me-2"></i>
                             L'approbation sera disponible lorsque la réclamation sera résolue.
                         </div>
                     }
@@ -149,12 +150,12 @@
                     </div>
                     <div class="hd-card-body d-grid gap-2">
                         <a class="btn btn-outline-primary" asp-controller="Reclamation" asp-action="Edit" asp-route-id="@Model.Id">
-                            <i class="bi bi-pencil me-2"></i>Modifier
+                            <i class="ti-icon ti-pencil me-2"></i>Modifier
                         </a>
                         <form asp-controller="Reclamation" asp-action="Delete" asp-route-id="@Model.Id"
                               method="post" data-confirm="Voulez-vous vraiment supprimer cette réclamation ?">
                             <button type="submit" class="btn btn-outline-danger w-100">
-                                <i class="bi bi-trash me-2"></i>Supprimer
+                                <i class="ti-icon ti-trash me-2"></i>Supprimer
                             </button>
                         </form>
                     </div>

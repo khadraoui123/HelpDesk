@@ -1,0 +1,58 @@
+@model Reclamation
+@{
+    var screenshot = Model.ScreenshotPath;
+    const string prefix = "/uploads/requests/";
+    if (string.IsNullOrWhiteSpace(screenshot) || !screenshot.StartsWith(prefix, StringComparison.Ordinal))
+    {
+        screenshot = null;
+    }
+    else
+    {
+        var fileName = screenshot.Substring(prefix.Length);
+        if (string.IsNullOrEmpty(fileName) || fileName.Contains('/') || fileName.Contains('\\'))
+        {
+            screenshot = null;
+        }
+    }
+
+    var logs = string.IsNullOrWhiteSpace(Model.Logs) ? null : Model.Logs.Trim();
+}
+
+@if (screenshot is not null || logs is not null)
+{
+    <section class="hd-card hd-evidence-card mt-4">
+        <div class="hd-card-header">
+            <div>
+                <h2>Pièces jointes et journaux</h2>
+                <p>Éléments fournis lors du dépôt.</p>
+            </div>
+            <i class="ti-icon ti-paperclip fs-4 text-primary" aria-hidden="true"></i>
+        </div>
+        <div class="hd-card-body">
+            <div class="row g-4">
+                @if (screenshot is not null)
+                {
+                    <div class="col-md-5">
+                        <span class="form-label">Capture d'écran</span>
+                        <a class="hd-evidence-image-link" href="@screenshot" target="_blank" rel="noopener">
+                            <img class="hd-evidence-image" src="@screenshot"
+                                 alt="Capture d'écran jointe à la demande" loading="lazy" />
+                        </a>
+                        <a class="btn btn-sm btn-outline-secondary mt-3"
+                           href="@screenshot" target="_blank" rel="noopener">
+                            <i class="ti-icon ti-external-link me-1" aria-hidden="true"></i>Ouvrir l'image
+                        </a>
+                    </div>
+                }
+
+                @if (logs is not null)
+                {
+                    <div class="col-md-7">
+                        <span class="form-label">Journaux</span>
+                        <pre class="hd-evidence-logs">@logs</pre>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

@@ -16,15 +16,18 @@ public class UserController : Controller
     private readonly AppDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly INotificationService _notificationService;
+    private readonly IRequestAttachmentService _attachmentService;
 
     public UserController(
         AppDbContext context,
         UserManager<ApplicationUser> userManager,
-        INotificationService notificationService)
+        INotificationService notificationService,
+        IRequestAttachmentService attachmentService)
     {
         _context = context;
         _userManager = userManager;
         _notificationService = notificationService;
+        _attachmentService = attachmentService;
     }
 
     // GET: /User/Dashboard
@@ -110,9 +113,21 @@ public class UserController : Controller
             return View(model);
         }
 
+        string? screenshotPath;
+        try
+        {
+            screenshotPath = await _attachmentService.SaveScreenshotAsync(model.Screenshot);
+        }
+        catch (InvalidDataException error)
+        {
+            ModelState.AddModelError(nameof(model.Screenshot), error.Message);
+            return View(model);
+        }
+
         var userId = _userManager.GetUserId(User);
         if (userId is null)
         {
+            await _attachmentService.DeleteAsync(screenshotPath);
             return Challenge();
         }
 
@@ -122,6 +137,8 @@ public class UserController : Controller
             Titre = model.Titre.Trim(),
             Type = model.Type.Trim(),
             Description = model.Description.Trim(),
+            Logs = string.IsNullOrWhiteSpace(model.Logs) ? null : model.Logs.Trim(),
+            ScreenshotPath = screenshotPath,
             Status = ReclamationStatus.PasEncoreTraitee,
             UserId = userId,
             CreatedAt = DateTime.UtcNow
@@ -136,6 +153,7 @@ public class UserController : Controller
         catch (DbUpdateException)
         {
             _context.Entry(complaint).State = EntityState.Detached;
+            await _attachmentService.DeleteAsync(screenshotPath);
             ModelState.AddModelError(string.Empty,
                 "Une erreur est survenue lors de la création de la réclamation. Veuillez réessayer.");
             return View(model);
@@ -155,7 +173,8 @@ public class UserController : Controller
                     link)));
         }
 
-        TempData["SuccessMessage"] = $"La réclamation {complaint.Code} a été créée.";
+        TempData["CreatedRequestCode"] = complaint.Code;
+        TempData["SuccessMessage"] = $"Votre demande {complaint.Code} a été créée avec succès.";
         return RedirectToAction(nameof(MyReclamations));
     }
 
@@ -240,8 +259,10 @@ public class UserController : Controller
         }
 
         var code = complaint.Code;
+        var screenshotPath = complaint.ScreenshotPath;
         _context.Reclamations.Remove(complaint);
         await _context.SaveChangesAsync();
+        await _attachmentService.DeleteAsync(screenshotPath);
 
         TempData["SuccessMessage"] = $"La réclamation {code} a été supprimée.";
         return RedirectToAction(nameof(MyReclamations));

@@ -7,12 +7,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Administration</span>
-            <h1 class="page-title">All Complaints</h1>
+            <h1 class="page-title">Toutes les réclamations</h1>
             <p class="page-subtitle">Consultez toutes les demandes et affectez un technicien.</p>
         </div>
         <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Dashboard">
-            <i class="bi bi-arrow-left me-2"></i>Retour au tableau de bord
+            <i class="ti-icon ti-arrow-left me-2"></i>Retour au tableau de bord
         </a>
     </div>
 
@@ -23,16 +22,16 @@
                 <p>@Model.Count() réclamation(s) au total.</p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <span class="badge-role"><i class="bi bi-clipboard2-data me-1"></i>@Model.Count()</span>
+                <span class="badge-role"><i class="ti-icon ti-clipboard-data me-1"></i>@Model.Count()</span>
                 <a class="btn btn-sm btn-success"
                    asp-controller="Admin"
                    asp-action="ExportToExcel">
-                    <i class="bi bi-file-earmark-excel me-1"></i>Exporter en Excel
+                    <i class="ti-icon ti-file-spreadsheet me-1"></i>Exporter en Excel
                 </a>
                 <a class="btn btn-sm btn-danger"
                    asp-controller="Admin"
                    asp-action="ExportToPdf">
-                    <i class="bi bi-file-earmark-pdf me-1"></i>Exporter en PDF
+                    <i class="ti-icon ti-file-type-pdf me-1"></i>Exporter en PDF
                 </a>
             </div>
         </div>
@@ -76,7 +75,7 @@
                                             }
                                         </select>
                                         <button type="submit" class="btn btn-sm btn-primary" title="Assigner">
-                                            <i class="bi bi-check2"></i>
+                                            <i class="ti-icon ti-check"></i>
                                         </button>
                                     </form>
                                 </td>

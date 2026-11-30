@@ -1,166 +1,479 @@
-﻿@{
-    ViewData["Title"] = "Accueil";
+@{
+    ViewData["Title"] = "HelpDesk — Gestion des réclamations et support technique";
+    var faq = new[]
+    {
+        new { Question = "Qui peut créer une réclamation ?", Answer = "Les utilisateurs inscrits déposent une demande depuis leur espace. Les techniciens et les administrateurs disposent de vues adaptées à leur rôle." },
+        new { Question = "Comment savoir où en est une demande ?", Answer = "Le statut est visible dans le tableau de bord et dans la liste des réclamations. Chaque changement est conservé dans l'historique de la demande." },
+        new { Question = "Les techniciens reçoivent-ils les nouvelles demandes ?", Answer = "Oui. Une notification est envoyée dès qu'une réclamation est créée ou change de statut, afin que la personne concernée puisse intervenir." },
+        new { Question = "Peut-on retrouver une demande ancienne ?", Answer = "Chaque réclamation reste consultable avec son historique, son type et l'action corrective enregistrée lors de la clôture." },
+        new { Question = "Faut-il installer un logiciel ?", Answer = "Non. HelpDesk s'utilise depuis un navigateur, sans installation sur le poste de travail." },
+        new { Question = "Comment les rôles sont-ils organisés ?", Answer = "Trois rôles coexistent : utilisateur, technicien et administrateur. Chacun accède aux écrans utiles à son travail." }
+    };
+}
+
+@section Head {
+    <link rel="preload" href="~/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="~/fonts/caveat-400.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="~/fonts/caveat-700.ttf" as="font" type="font/ttf" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HelpDesk — Gestion des réclamations et support technique" />
+    <meta property="og:description" content="Centralisez les demandes de vos utilisateurs, suivez leur avancement et donnez aux techniciens une vue claire des actions à mener." />
+    <meta property="og:image" content="/img/og-helpdesk.png" />
+    <link rel="stylesheet" href="~/css/github-cube-button.css" asp-append-version="true" />
 }
 
 <div class="public-landing">
-    <header class="auth-topbar border-bottom">
-        <a class="auth-brand" asp-controller="Home" asp-action="Index">
-            <span class="brand-mark"><i class="bi bi-headset"></i></span>
-            <span>Help<span class="brand-accent">Desk</span></span>
-        </a>
-        <div class="d-flex align-items-center gap-2">
-            <a class="btn btn-sm btn-outline-primary d-none d-sm-inline-flex" asp-controller="Account" asp-action="Login">
-                <i class="bi bi-box-arrow-in-right me-1"></i>Se connecter
+    <header class="lp-nav" data-lp-nav>
+        <div class="lp-container lp-nav-inner">
+            <a class="lp-brand" asp-controller="Home" asp-action="Index" aria-current="page">
+                <span class="lp-brand-mark" aria-hidden="true">
+                    <img src="~/img/weblogo.png" alt="" />
+                </span>
+                <span class="lp-brand-word">Help<span class="brand-accent">Desk</span></span>
             </a>
-            <a class="btn btn-sm btn-primary" asp-controller="Account" asp-action="Register">
-                <i class="bi bi-person-plus me-1"></i>S'inscrire
-            </a>
+            <nav class="lp-center-nav" aria-label="Navigation de la page">
+                <a href="#benefitsTitle">Découvrir</a>
+                <a href="#stepsTitle">Fonctionnement</a>
+                <a href="#faqTitle">FAQ</a>
+            </nav>
+            <div class="lp-nav-actions">
+                <partial name="_Preferences" />
+                <a class="lp-text-link lp-nav-link" asp-controller="Account" asp-action="Login">Se connecter</a>
+                <a class="lp-button lp-nav-cta" asp-controller="Account" asp-action="Register" aria-label="Créer mon espace">
+                    <span class="lp-nav-cta-text">Créer mon espace</span>
+                    <svg class="lp-nav-cta-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <path d="M10 4v12M4 10h12" />
+                    </svg>
+                </a>
+            </div>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="container-fluid px-3 px-lg-4">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-6">
-                    <span class="hero-badge"><i class="bi bi-stars"></i> Votre centre de support, simplement</span>
-                    <h1 class="hero-title">
-                        Chaque réclamation mérite<br />
-                        <span>une réponse claire et rapide.</span>
-                    </h1>
-                    <p class="hero-text">
-                        HelpDesk centralise les demandes de vos utilisateurs, suit leur progression et aide vos
-                        techniciens à intervenir au bon moment — le tout dans une interface intuitive qui va à l'essentiel.
-                    </p>
-                    <div class="d-flex flex-column flex-sm-row gap-3">
-                        <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">
-                            <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
-                        </a>
-                        <a class="btn btn-outline-primary btn-lg" asp-controller="Account" asp-action="Register">
-                            S'inscrire
-                        </a>
+    <section class="hero" aria-labelledby="heroTitle">
+        <div class="lp-container lp-hero-grid">
+            <div class="lp-hero-copy">
+                <p class="lp-announce">
+                    <span class="lp-announce-tag">Nouveau</span>
+                    <span>Un suivi clair pour <span class="lp-announce-hl">chaque demande.</span></span>
+                </p>
+                <h1 id="heroTitle" class="hero-title">
+                    Chaque réclamation,<br />
+                    suivie jusqu'à <span class="lp-hero-em">sa résolution.<svg class="lp-hero-underline" viewBox="0 0 260 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M8 19C58 9 104 24 154 15C192 8 224 20 252 12" />
+                        <path d="M12 24C62 15 108 28 158 20C196 14 226 25 250 18" />
+                    </svg></span>
+                </h1>
+                <p class="hero-text">HelpDesk centralise les demandes de vos utilisateurs, montre leur avancement à chacun et donne aux techniciens une vue claire des actions à mener.</p>
+                <div class="lp-hero-action">
+                    <a class="lp-button lp-button-primary lp-hero-cta" asp-controller="Account" asp-action="Register">
+                        Créer mon espace
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M3 10h13M11 5l5 5-5 5" />
+                        </svg>
+                    </a>
+                    <div class="lp-hero-callout">
+                        <svg class="lp-doodle-arrow" viewBox="0 0 160 80" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M150 62C116 18 72 10 28 34" />
+                            <path d="M42 22L24 34L44 47" />
+                        </svg>
+                        <span class="lp-hero-note">C'est ici que tout commence</span>
                     </div>
-                    <ul class="hero-points">
-                        <li><i class="bi bi-check-circle-fill"></i> Création en quelques clics</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Suivi en temps réel</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Historique complet</li>
-                    </ul>
                 </div>
+                <p class="lp-trust">Sans installation, depuis votre navigateur.</p>
+                <p class="lp-proof"><span class="lp-proof-mark" aria-hidden="true"></span> Un seul outil pour déclarer, suivre et clôturer</p>
+                <!--
+                From Uiverse.io by aguerquin - https://uiverse.io/aguerquin/pretty-bat-39
+                MIT License, Copyright (c) aguerquin (Alexis Guerquin)
+                -->
+                <a class="hd-gh-button" href="https://github.com/MoHamed-B-M/HelpDesk"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Voir HelpDesk sur GitHub" title="Voir le projet sur GitHub"
+                   data-hd-gh-button>
+                    <span class="hd-gh-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M12 0.296997C5.37 0.296997 0 5.67 0 12.297C0 17.6 3.438 22.097 8.205 23.682C8.805 23.795 9.025 23.424 9.025 23.105C9.025 22.82 9.015 22.065 9.01 21.065C5.672 21.789 4.968 19.455 4.968 19.455C4.422 18.07 3.633 17.7 3.633 17.7C2.546 16.956 3.717 16.971 3.717 16.971C4.922 17.055 5.555 18.207 5.555 18.207C6.625 20.042 8.364 19.512 9.05 19.205C9.158 18.429 9.467 17.9 9.81 17.6C7.145 17.3 4.344 16.268 4.344 11.67C4.344 10.36 4.809 9.29 5.579 8.45C5.444 8.147 5.039 6.927 5.684 5.274C5.684 5.274 6.689 4.952 8.984 6.504C9.944 6.237 10.964 6.105 11.984 6.099C13.004 6.105 14.024 6.237 14.984 6.504C17.264 4.952 18.269 5.274 18.269 5.274C18.914 6.927 18.509 8.147 18.389 8.45C19.154 9.29 19.619 10.36 19.619 11.67C19.619 16.28 16.814 17.295 14.144 17.59C14.564 17.95 14.954 18.686 14.954 19.81C14.954 21.416 14.939 22.706 14.939 23.096C14.939 23.411 15.149 23.786 15.764 23.666C20.565 22.092 24 17.592 24 12.297C24 5.67 18.627 0.296997 12 0.296997Z"
+                                      fill="#222229"></path>
+                        </svg>
+                    </span>
+                    <span class="hd-gh-cube" data-hd-gh-cube aria-hidden="true">
+                        <span class="hd-gh-side hd-gh-front">Voir le projet</span>
+                        <span class="hd-gh-side hd-gh-top">Sur GitHub</span>
+                    </span>
+                </a>
+            </div>
 
-                <div class="col-lg-6">
-                    <div class="hero-visual" aria-hidden="true">
-                        <div class="mock-window">
-                            <div class="mock-header">
-                                <div class="mock-dots"><span></span><span></span><span></span></div>
-                                <span class="mock-title">HelpDesk · Vue d'ensemble</span>
+            <div class="lp-te-shell">
+                <div class="lp-te-grid" role="group" aria-label="Aperçu du suivi des réclamations">
+                    <div class="lp-te-card lp-te-search-card" data-lp-enter>
+                        <div class="lp-te-card-label"><span class="lp-te-pulse" aria-hidden="true"></span> Espace de travail</div>
+                        <div class="lp-te-search" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                                <circle cx="8.5" cy="8.5" r="5.5" />
+                                <path d="m13 13 4 4" />
+                            </svg>
+                            <span>Rechercher une réclamation…</span>
+                            <kbd class="lp-te-kbd">⌘ K</kbd>
+                        </div>
+                        <div class="lp-te-chips" aria-hidden="true">
+                            <span class="lp-te-chip">Déclarer</span>
+                            <span class="lp-te-chip">Suivre</span>
+                            <span class="lp-te-chip">Clôturer</span>
+                        </div>
+                    </div>
+
+                    <div class="lp-te-card lp-te-stat-card" data-lp-enter>
+                        <span class="lp-te-card-label">Rôles</span>
+                        <span class="lp-te-value">3</span>
+                        <span class="lp-te-label">Utilisateur, technicien, administrateur</span>
+                    </div>
+
+                    <div class="lp-te-card lp-te-stat-card" data-lp-enter>
+                        <span class="lp-te-card-label">Installation</span>
+                        <span class="lp-te-value">0</span>
+                        <span class="lp-te-label">HelpDesk s'utilise dans le navigateur</span>
+                    </div>
+
+                    <div class="lp-te-card lp-te-ticket-card" data-lp-enter>
+                        <div class="lp-te-card-head">
+                            <span class="lp-te-card-label">Dernières demandes</span>
+                            <span class="lp-te-note">Exemple de suivi</span>
+                        </div>
+                        <ul class="lp-ticket-list">
+                            <li class="lp-ticket">
+                                <span class="lp-ticket-label">Accès VPN bloqué</span>
+                                <span class="status-badge status-resolved"><i class="ti-icon ti-circle-check" aria-hidden="true"></i>Résolue</span>
+                            </li>
+                            <li class="lp-ticket">
+                                <span class="lp-ticket-label">Imprimante indisponible</span>
+                                <span class="status-badge status-resolved"><i class="ti-icon ti-circle-check" aria-hidden="true"></i>Approuvée</span>
+                            </li>
+                            <li class="lp-ticket">
+                                <span class="lp-ticket-label">Mot de passe à réinitialiser</span>
+                                <span class="status-badge status-progress"><i class="ti-icon ti-settings" aria-hidden="true"></i>En cours de traitement</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <aside class="lp-te-card lp-te-ledger-card" aria-labelledby="ledgerTitle" data-lp-enter>
+                        <div class="lp-ledger">
+                            <div class="lp-ledger-head">
+                                <h2 id="ledgerTitle" class="lp-ledger-caption">Exemple de suivi</h2>
+                                <span class="lp-ledger-note">1 à approuver</span>
                             </div>
-                            <div class="mock-body">
-                                <div class="mock-grid">
-                                    <div class="mock-stat"><span>Total</span><strong>24</strong></div>
-                                    <div class="mock-stat"><span>En cours</span><strong>08</strong></div>
-                                    <div class="mock-stat"><span>Résolues</span><strong>14</strong></div>
-                                </div>
-                                <div class="mock-list">
-                                    <div class="mock-list-head">
-                                        <span>Réclamations récentes</span>
-                                        <span class="badge-role">3 nouvelles</span>
-                                    </div>
-                                    <div class="mock-row">
-                                        <span class="mock-square"></span>
-                                        <span class="mock-label">Imprimante indisponible</span>
-                                        <span class="status-badge status-progress">En cours</span>
-                                    </div>
-                                    <div class="mock-row">
-                                        <span class="mock-square"></span>
-                                        <span class="mock-label">Accès VPN bloqué</span>
-                                        <span class="status-badge status-resolved">Résolue</span>
-                                    </div>
-                                    <div class="mock-row">
-                                        <span class="mock-square"></span>
-                                        <span class="mock-label">Mot de passe à réinitialiser</span>
-                                        <span class="status-badge status-pending">À traiter</span>
-                                    </div>
-                                </div>
-                            </div>
+                            <ol class="lp-pipeline" data-lp-pipeline aria-label="Étapes du suivi d'une réclamation">
+                                <li class="lp-pipeline-step is-done"><span class="lp-step-dot" aria-hidden="true"></span><span class="lp-step-label">Déposée</span></li>
+                                <li class="lp-pipeline-step is-done"><span class="lp-step-dot" aria-hidden="true"></span><span class="lp-step-label">En cours</span></li>
+                                <li class="lp-pipeline-step is-done"><span class="lp-step-dot" aria-hidden="true"></span><span class="lp-step-label">Résolue</span></li>
+                                <li class="lp-pipeline-step is-active" aria-current="step"><span class="lp-step-dot" aria-hidden="true"></span><span class="lp-step-label">À approuver</span></li>
+                                <li class="lp-pipeline-step"><span class="lp-step-dot" aria-hidden="true"></span><span class="lp-step-label">Clôturée</span></li>
+                            </ol>
+                            <p class="lp-gate-note"><span class="lp-gate-mark" aria-hidden="true"></span> La demande VPN est résolue et attend l'approbation du demandeur.</p>
+                        </div>
+                    </aside>
+                </div>
+                <div class="lp-te-footnote" aria-hidden="true">
+                    <span>01</span><span>Flux de travail connecté</span>
+                    <span>02</span><span>Statut partagé</span>
+                    <span>03</span><span>Approbation requise</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lp-showcase" aria-labelledby="showcaseTitle">
+        <div class="lp-container">
+            <div class="lp-showcase-head">
+                <h2 id="showcaseTitle" class="lp-section-title">Le parcours d'une demande, d'un bout à l'autre</h2>
+                <p>Du signalement à la clôture, chaque étape reste visible. Une solution proposée n'est close qu'après l'accord du demandeur.</p>
+            </div>
+
+            <div class="lp-board" data-spring-scene>
+                <div class="lp-board-pill" data-spring-part data-spring-y="-12" data-spring-delay="0" data-spring-response="0.46">
+                    <span class="lp-board-pill-dot" aria-hidden="true"></span>
+                    <span>Gestion des réclamations</span>
+                </div>
+
+                <div class="lp-board-stack">
+                    <span class="lp-board-line" data-spring-part data-spring-y="18" data-spring-delay="0.08">Une demande déposée,</span>
+                    <span class="lp-board-line" data-spring-part data-spring-y="18" data-spring-delay="0.16">un technicien assigné,</span>
+                    <span class="lp-board-line" data-spring-part data-spring-y="18" data-spring-delay="0.24">une solution proposée,</span>
+                    <span class="lp-board-highlight-row">
+                        <span class="lp-board-highlight-bg" data-spring-part data-spring-delay="0.32" data-spring-response="0.62" aria-hidden="true"></span>
+                        <span class="lp-board-handle is-tl" data-spring-part data-spring-delay="0.46" aria-hidden="true"></span>
+                        <span class="lp-board-handle is-tr" data-spring-part data-spring-delay="0.52" aria-hidden="true"></span>
+                        <span class="lp-board-handle is-bl" data-spring-part data-spring-delay="0.58" aria-hidden="true"></span>
+                        <span class="lp-board-handle is-br" data-spring-part data-spring-delay="0.64" aria-hidden="true"></span>
+                        <span class="lp-board-highlight-text">une approbation requise.</span>
+                    </span>
+                </div>
+
+                <p class="lp-board-caption" data-spring-part data-spring-y="12" data-spring-delay="0.7">La clôture attend l'accord du demandeur.</p>
+
+                <div class="lp-board-cursors" aria-hidden="true">
+                    <div class="lp-board-cursor is-a" data-spring-drift="1">
+                        <div class="lp-board-cursor-inner" data-spring-part data-spring-x="18" data-spring-delay="0.62">
+                            <svg class="lp-board-cursor-arrow" viewBox="0 0 24 24" focusable="false">
+                                <path d="M5.653 3.125a1 1 0 0 1 1.34-1.34l14.5 9.5a1 1 0 0 1 .046 1.705l-6.046 4.031-2.915 5.83a1 1 0 0 1-1.745.18l-3.5-5.5-5.228-2.614a1 1 0 0 1-.107-1.792l14.002-9.335z" />
+                            </svg>
+                            <span class="lp-board-cursor-badge is-mint">
+                                <span>Technicien</span>
+                                <span class="lp-board-cursor-sub">Action corrective</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="lp-board-cursor is-b" data-spring-drift="-1">
+                        <div class="lp-board-cursor-inner" data-spring-part data-spring-x="-18" data-spring-delay="0.72">
+                            <svg class="lp-board-cursor-arrow" viewBox="0 0 24 24" focusable="false">
+                                <path d="M5.653 3.125a1 1 0 0 1 1.34-1.34l14.5 9.5a1 1 0 0 1 .046 1.705l-6.046 4.031-2.915 5.83a1 1 0 0 1-1.745.18l-3.5-5.5-5.228-2.614a1 1 0 0 1-.107-1.792l14.002-9.335z" />
+                            </svg>
+                            <span class="lp-board-cursor-badge">
+                                <span>Demandeur</span>
+                                <span class="lp-board-cursor-sub">À approuver</span>
+                            </span>
                         </div>
                     </div>
                 </div>
+
+                <button type="button" class="lp-board-replay" data-spring-replay title="Rejouer la démonstration" aria-label="Rejouer la démonstration">
+                    <span>Rejouer la démonstration</span>
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M16.2 10a6.2 6.2 0 1 1-1.9-4.5" />
+                        <path d="M16.4 3.4v3.2h-3.2" />
+                    </svg>
+                </button>
             </div>
         </div>
     </section>
 
-    <section class="container-fluid px-3 px-lg-4 py-5">
-        <div class="text-center mb-5">
-            <span class="eyebrow">Pourquoi HelpDesk</span>
-            <h2 class="section-title mb-2">Un flux de support pensé pour tout le monde</h2>
-            <p class="section-subtitle mb-0">Des outils simples pour les utilisateurs, de la visibilité pour les techniciens.</p>
-        </div>
-
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-4">
-                <article class="hd-card feature-card">
-                    <span class="feature-icon"><i class="bi bi-pencil-square"></i></span>
-                    <h3>Déclarez sans effort</h3>
-                    <p>Décrivez votre problème, ajoutez son type et laissez le système s'occuper du reste. Aucune paperasse, aucune perte de temps.</p>
-                </article>
+    <section class="lp-section lp-benefits" aria-labelledby="benefitsTitle">
+        <div class="lp-container">
+            <div class="lp-cap-strip" aria-hidden="true">
+                <span>01</span><span>// Capacités</span><span>Visibilité complète</span>
             </div>
-            <div class="col-md-6 col-lg-4">
-                <article class="hd-card feature-card">
-                    <span class="feature-icon"><i class="bi bi-activity"></i></span>
-                    <h3>Suivez chaque étape</h3>
-                    <p>Retrouvez vos réclamations et leur statut à tout moment, de la prise en charge jusqu'à la résolution.</p>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <article class="hd-card feature-card">
-                    <span class="feature-icon"><i class="bi bi-tools"></i></span>
-                    <h3>Intervenez efficacement</h3>
-                    <p>Les techniciens disposent d'une vue consolidée des demandes, des priorités et des actions à mener.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="container-fluid px-3 px-lg-4 pb-5">
-        <div class="hd-card p-4 p-lg-5">
-            <div class="row g-4 align-items-center">
-                <div class="col-lg-5">
-                    <span class="eyebrow">Comment ça marche</span>
-                    <h2 class="section-title mb-2">Trois étapes, zéro complication</h2>
-                    <p class="section-subtitle mb-0">Un parcours clair du premier signalement jusqu'à la clôture du ticket.</p>
-                </div>
-                <div class="col-lg-7">
-                    <div class="row g-4">
-                        <div class="col-sm-4">
-                            <span class="step-number">1</span>
-                            <h3 class="h6 mt-3 mb-1">Créez</h3>
-                            <p class="text-muted small mb-0">Décrivez le problème depuis votre espace utilisateur.</p>
-                        </div>
-                        <div class="col-sm-4">
-                            <span class="step-number">2</span>
-                            <h3 class="h6 mt-3 mb-1">Suivez</h3>
-                            <p class="text-muted small mb-0">Consultez l'avancement et les mises à jour en un coup d'œil.</p>
-                        </div>
-                        <div class="col-sm-4">
-                            <span class="step-number">3</span>
-                            <h3 class="h6 mt-3 mb-1">Résolvez</h3>
-                            <p class="text-muted small mb-0">Le technicien traite et clôt la demande avec son action corrective.</p>
-                        </div>
+            <h2 id="benefitsTitle" class="lp-section-title">Des demandes claires, des interventions justes</h2>
+            <div class="lp-cap-grid">
+                <article class="lp-cap-card" data-lp-enter>
+                    <div class="lp-cap-stage" aria-hidden="true">
+                        <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false">
+                            <circle cx="48" cy="48" r="34" opacity=".28" />
+                            <circle cx="48" cy="48" r="23" opacity=".45" />
+                            <circle cx="48" cy="48" r="11" opacity=".75" />
+                            <path d="M48 48 79 30" />
+                            <circle cx="79" cy="30" r="3.5" fill="currentColor" stroke="none" />
+                        </svg>
                     </div>
-                </div>
+                    <h3>Déclarer en quelques champs</h3>
+                    <p>L'utilisateur décrit le problème, choisit son type et envoie sa demande depuis son espace.</p>
+                </article>
+                <article class="lp-cap-card" data-lp-enter>
+                    <div class="lp-cap-stage" aria-hidden="true">
+                        <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false">
+                            <path d="M14 78h68M22 78V54M38 78V34M54 78V62M70 78V42" />
+                            <path d="M18 44h18M50 24h18M50 54h18" opacity=".5" />
+                            <circle cx="38" cy="34" r="3" fill="currentColor" stroke="none" />
+                        </svg>
+                    </div>
+                    <h3>Voir l'avancement d'un coup d'œil</h3>
+                    <p>Le statut de chaque réclamation est visible dans le tableau de bord, avec l'historique des mises à jour.</p>
+                </article>
+                <article class="lp-cap-card" data-lp-enter>
+                    <div class="lp-cap-stage" aria-hidden="true">
+                        <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.5" focusable="false">
+                            <rect x="24" y="18" width="48" height="60" rx="4" opacity=".45" />
+                            <rect x="32" y="12" width="48" height="60" rx="4" />
+                            <path d="M42 30h28M42 40h28M42 50h18" opacity=".65" />
+                            <path d="m62 60 5 5 10-12" />
+                        </svg>
+                    </div>
+                    <h3>Intervenir au bon moment</h3>
+                    <p>Les techniciens voient les demandes qui leur sont confiées et les actions restant à mener.</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <section class="container-fluid px-3 px-lg-4 pb-5">
-        <div class="cta-band d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
-            <div>
-                <h2 class="mb-1">Prêt à simplifier votre support ?</h2>
-                <p class="mb-0">Rejoignez HelpDesk et gardez le contrôle sur chaque demande.</p>
-            </div>
-            <div class="d-flex flex-column flex-sm-row gap-3">
-                <a class="btn btn-light btn-lg" asp-controller="Account" asp-action="Register">Créer un compte</a>
-                <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Login">Se connecter</a>
+    <section class="lp-band" aria-labelledby="bandTitle">
+        <div class="lp-container">
+            <h2 id="bandTitle">Une seule place pour déclarer, suivre et résoudre chaque demande. Chaque étape reste visible, du premier signalement à la clôture.</h2>
+        </div>
+    </section>
+
+    <section class="lp-section lp-steps" aria-labelledby="stepsTitle">
+        <div class="lp-container">
+            <h2 id="stepsTitle" class="lp-section-title">Trois étapes, zéro complication</h2>
+            <ol class="lp-path" data-lp-path>
+                <li class="lp-path-step" data-lp-enter>
+                    <span class="lp-path-index" aria-hidden="true">01</span>
+                    <span class="lp-path-schematic" aria-hidden="true"></span>
+                    <h3>Créez</h3>
+                    <p>Décrivez le <span class="lp-em">problème</span> depuis votre espace utilisateur.</p>
+                </li>
+                <li class="lp-path-step" data-lp-enter>
+                    <span class="lp-path-index" aria-hidden="true">02</span>
+                    <span class="lp-path-schematic" aria-hidden="true"></span>
+                    <h3>Suivez</h3>
+                    <p>Consultez l'<span class="lp-em">avancement</span> et les mises à jour en un coup d'œil.</p>
+                </li>
+                <li class="lp-path-step" data-lp-enter>
+                    <span class="lp-path-index" aria-hidden="true">03</span>
+                    <span class="lp-path-schematic" aria-hidden="true"></span>
+                    <h3>Résolvez</h3>
+                    <p>Le technicien traite la demande et enregistre l'<span class="lp-em">action corrective.</span></p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="lp-section lp-proof-section" aria-labelledby="proofTitle">
+        <div class="lp-container lp-proof-grid">
+            <h2 id="proofTitle" class="lp-section-title">Une demande n'est jamais laissée sans suite</h2>
+            <div class="lp-ops-grid">
+                <article class="lp-ops-card" data-lp-enter>
+                    <div class="lp-ops-panel" aria-hidden="true">
+                        <span class="lp-ops-panel-label">Notification envoyée</span>
+                        <div class="lp-ops-bars">
+                            <span style="--lp-bar: 42%"></span><span style="--lp-bar: 68%"></span>
+                            <span style="--lp-bar: 54%"></span><span style="--lp-bar: 88%"></span>
+                            <span style="--lp-bar: 73%"></span><span style="--lp-bar: 96%"></span>
+                        </div>
+                        <span class="lp-ops-pill">Statut mis à jour</span>
+                    </div>
+                    <div class="lp-ops-copy">
+                        <span class="lp-ops-index">01</span>
+                        <h3>Une notification à chaque changement</h3>
+                        <p>Les personnes concernées sont averties dès qu'une réclamation change de statut.</p>
+                    </div>
+                </article>
+                <article class="lp-ops-card" data-lp-enter>
+                    <div class="lp-ops-panel is-history" aria-hidden="true">
+                        <span class="lp-ops-panel-label">Historique de la demande</span>
+                        <div class="lp-ops-log">
+                            <span><i></i>Déposée</span>
+                            <span><i></i>En cours</span>
+                            <span><i></i>Résolue</span>
+                            <span><i></i>À approuver</span>
+                        </div>
+                        <span class="lp-ops-pill">4 étapes conservées</span>
+                    </div>
+                    <div class="lp-ops-copy">
+                        <span class="lp-ops-index">02</span>
+                        <h3>Un historique conservé</h3>
+                        <p>Chaque intervention reste associée à la demande, de la prise en charge à la clôture.</p>
+                    </div>
+                </article>
+                <article class="lp-ops-card" data-lp-enter>
+                    <div class="lp-ops-panel is-roles" aria-hidden="true">
+                        <span class="lp-ops-panel-label">Vues par rôle</span>
+                        <div class="lp-ops-roles">
+                            <span>Utilisateur</span><span>Technicien</span><span>Administrateur</span>
+                        </div>
+                        <span class="lp-ops-pill">Accès adapté</span>
+                    </div>
+                    <div class="lp-ops-copy">
+                        <span class="lp-ops-index">03</span>
+                        <h3>Une vue par rôle</h3>
+                        <p>Utilisateurs, techniciens et administrateurs voient les informations utiles à leur travail.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
+
+    <section class="lp-section lp-faq-section" aria-labelledby="faqTitle">
+        <div class="lp-container lp-faq-grid">
+            <h2 id="faqTitle" class="lp-section-title">Ce que vous vous demandez avant de commencer</h2>
+            <div class="lp-faq-list">
+                @foreach (var item in faq)
+                {
+                    <details class="lp-faq-item">
+                        <summary class="lp-faq-question">
+                            <span>@item.Question</span>
+                            <svg class="lp-faq-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </summary>
+                        <div class="lp-faq-answer">
+                            <p>@item.Answer</p>
+                        </div>
+                    </details>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="lp-final" aria-labelledby="finalTitle">
+        <div class="lp-container">
+            <div class="lp-final-inner" data-lp-enter>
+                <h2 id="finalTitle">Prêt à garder le fil de chaque demande ?</h2>
+                <p>Un espace clair pour chaque rôle, du premier signalement à la clôture.</p>
+                <a class="lp-button lp-button-primary button-lg" asp-controller="Account" asp-action="Register">
+                    Créer mon espace
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M3 10h13M11 5l5 5-5 5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="lp-footer">
+        <div class="lp-container lp-footer-inner">
+            <a class="lp-brand" asp-controller="Home" asp-action="Index">
+                <span class="lp-brand-mark" aria-hidden="true">
+                    <img src="~/img/weblogo.png" alt="" />
+                </span>
+                <span>Help<span class="brand-accent">Desk</span></span>
+            </a>
+            <nav aria-label="Liens du pied de page">
+                <a href="{{lien_conditions_utilisation}}">Conditions d'utilisation</a>
+                <a asp-controller="Home" asp-action="Privacy">Confidentialité</a>
+                <a class="lp-footer-login" asp-controller="Account" asp-action="Login">Se connecter</a>
+            </nav>
+            <p>HelpDesk · Support et réclamations</p>
+        </div>
+    </footer>
 </div>
+
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@@type": "Question",
+      "name": "Qui peut créer une réclamation ?",
+      "acceptedAnswer": { "@@type": "Answer", "text": "Les utilisateurs inscrits déposent une demande depuis leur espace. Les techniciens et les administrateurs disposent de vues adaptées à leur rôle." }
+    },
+    {
+      "@@type": "Question",
+      "name": "Comment savoir où en est une demande ?",
+      "acceptedAnswer": { "@@type": "Answer", "text": "Le statut est visible dans le tableau de bord et dans la liste des réclamations. Chaque changement est conservé dans l'historique de la demande." }
+    },
+    {
+      "@@type": "Question",
+      "name": "Les techniciens reçoivent-ils les nouvelles demandes ?",
+      "acceptedAnswer": { "@@type": "Answer", "text": "Oui. Une notification est envoyée dès qu'une réclamation est créée ou change de statut, afin que la personne concernée puisse intervenir." }
+    },
+    {
+      "@@type": "Question",
+      "name": "Peut-on retrouver une demande ancienne ?",
+      "acceptedAnswer": { "@@type": "Answer", "text": "Chaque réclamation reste consultable avec son historique, son type et l'action corrective enregistrée lors de la clôture." }
+    },
+    {
+      "@@type": "Question",
+      "name": "Faut-il installer un logiciel ?",
+      "acceptedAnswer": { "@@type": "Answer", "text": "Non. HelpDesk s'utilise depuis un navigateur, sans installation sur le poste de travail." }
+    },
+    {
+      "@@type": "Question",
+      "name": "Comment les rôles sont-ils organisés ?",
+      "acceptedAnswer": { "@@type": "Answer", "text": "Trois rôles coexistent : utilisateur, technicien et administrateur. Chacun accède aux écrans utiles à son travail." }
+    }
+  ]
+}
+</script>
+
+@section Scripts {
+    <script src="~/js/github-cube-button.js" asp-append-version="true"></script>
+    <script src="~/js/landing.js" asp-append-version="true"></script>
+}

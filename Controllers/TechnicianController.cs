@@ -220,7 +220,7 @@ public class TechnicianController : Controller
     // POST: /Technician/AddAction
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> AddAction(AddActionViewModel model)
+    public async Task<IActionResult> AddAction([Bind(Prefix = "AddAction")] AddActionViewModel model)
     {
         var complaint = await GetAssignedComplaintAsync(model.ReclamationId);
         if (complaint is null)

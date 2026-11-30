@@ -8,12 +8,11 @@
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-            <span class="eyebrow">Espace technicien</span>
             <h1 class="page-title">Mes Réclamations</h1>
             <p class="page-subtitle">Gérez les demandes qui vous ont été assignées.</p>
         </div>
         <a class="btn btn-outline-primary" asp-controller="Technician" asp-action="AvailableReclamations">
-            <i class="bi bi-inbox me-2"></i>Réclamations disponibles
+            <i class="ti-icon ti-inbox me-2"></i>Réclamations disponibles
         </a>
     </div>
 
@@ -23,7 +22,7 @@
                 <h2>Réclamations assignées</h2>
                 <p>@Model.Count() réclamation(s) affichée(s).</p>
             </div>
-            <span class="badge-role"><i class="bi bi-list-check me-1"></i>@Model.Count()</span>
+            <span class="badge-role"><i class="ti-icon ti-list-check me-1"></i>@Model.Count()</span>
         </div>
 
         <div class="hd-card-body border-bottom">
@@ -37,7 +36,7 @@
                 </div>
                 <div class="col-auto">
                     <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-funnel me-1"></i>Filtrer
+                        <i class="ti-icon ti-filter me-1"></i>Filtrer
                     </button>
                 </div>
                 <div class="col-auto">
@@ -77,7 +76,7 @@
                                     <div class="d-flex justify-content-end">
                                         <a class="btn btn-sm btn-outline-primary"
                                            asp-controller="Technician" asp-action="Details" asp-route-id="@item.Id">
-                                            <i class="bi bi-gear me-1"></i>Gérer
+                                            <i class="ti-icon ti-settings me-1"></i>Gérer
                                         </a>
                                     </div>
                                 </td>
@@ -89,12 +88,12 @@
                         <tr>
                             <td colspan="7">
                                 <div class="empty-state">
-                                    <span class="empty-icon"><i class="bi bi-inbox"></i></span>
+                                    <span class="empty-icon"><i class="ti-icon ti-inbox"></i></span>
                                     <h3 class="h6 mt-3 mb-1">Aucune réclamation</h3>
                                     <p class="text-muted small mb-0">Aucune demande ne correspond à ce filtre.</p>
                                     <a class="btn btn-primary btn-sm mt-3"
                                        asp-controller="Technician" asp-action="AvailableReclamations">
-                                        <i class="bi bi-inbox me-1"></i>Voir les réclamations disponibles
+                                        <i class="ti-icon ti-inbox me-1"></i>Voir les réclamations disponibles
                                     </a>
                                 </div>
                             </td>

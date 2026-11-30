@@ -29,6 +29,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             entity.HasKey(r => r.Id);
             entity.HasIndex(r => r.Code).IsUnique();
             entity.Property(r => r.Code).IsRequired().HasMaxLength(50);
+            entity.Property(r => r.Logs).HasMaxLength(8000);
+            entity.Property(r => r.ScreenshotPath).HasMaxLength(300);
             entity.Property(r => r.RatingComment).HasMaxLength(1000);
 
             entity.HasOne(r => r.User)

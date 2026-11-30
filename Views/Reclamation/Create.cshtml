@@ -5,7 +5,6 @@
 
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading">
-        <span class="eyebrow">Espace utilisateur</span>
         <h1 class="page-title">Nouvelle réclamation</h1>
         <p class="page-subtitle">Décrivez votre problème ; un code unique sera généré automatiquement.</p>
     </div>
@@ -16,14 +15,14 @@
                 <div class="hd-card-header">
                     <div>
                         <h2>Informations de la réclamation</h2>
-                        <p>Les champs marqués d'un astérisque sont obligatoires.</p>
+                        <p>Les champs principaux sont obligatoires ; les pièces jointes sont facultatives.</p>
                     </div>
-                    <i class="bi bi-pencil-square fs-4 text-primary"></i>
+                    <i class="ti-icon ti-pencil fs-4 text-primary"></i>
                 </div>
                 <div class="hd-card-body">
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-                    <form asp-controller="Reclamation" asp-action="Create" method="post">
+                    <form asp-controller="Reclamation" asp-action="Create" method="post" enctype="multipart/form-data">
                         <div class="mb-3">
                             <label asp-for="Titre" class="form-label"></label>
                             <input asp-for="Titre" class="form-control" placeholder="Ex. : Imprimante indisponible au 2e étage" />
@@ -46,13 +45,54 @@
                         <div class="mb-4">
                             <label asp-for="Description" class="form-label"></label>
                             <textarea asp-for="Description" class="form-control" rows="6"
-                                      placeholder="Décrivez le problème, le contexte et l'impact rencontré..."></textarea>
+                                      placeholder="Décrivez le problème, le contexte et l'impact rencontré…"></textarea>
                             <span asp-validation-for="Description" class="text-danger"></span>
                         </div>
 
+                        <section class="hd-evidence" aria-labelledby="evidenceHeading">
+                            <div class="hd-evidence__head">
+                                <div>
+                                    <h3 id="evidenceHeading" class="h6 fw-bold mb-1">Captures d'écran et journaux</h3>
+                                    <p class="small text-muted mb-0">
+                                        Ajoutez une image ou collez des journaux pour aider le technicien.
+                                    </p>
+                                </div>
+                                <span class="badge-role">
+                                    <i class="ti-icon ti-paperclip me-1" aria-hidden="true"></i>Facultatif
+                                </span>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Screenshot" class="form-label"></label>
+                                    <input asp-for="Screenshot" class="form-control hd-file-input"
+                                           type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif"
+                                           aria-describedby="screenshotHint" />
+                                    <span asp-validation-for="Screenshot" class="text-danger"></span>
+                                    <span id="screenshotHint" class="form-text hd-file-hint">
+                                        PNG, JPG, WEBP ou GIF · 5 Mo maximum
+                                    </span>
+                                    <div class="hd-file-preview" data-hd-file-preview hidden>
+                                        <img data-hd-file-preview-image alt="" />
+                                        <span class="hd-file-preview__name" data-hd-file-preview-name></span>
+                                        <button type="button" class="btn-close hd-file-preview__clear"
+                                                data-hd-file-clear aria-label="Retirer la capture"></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label asp-for="Logs" class="form-label"></label>
+                                    <textarea asp-for="Logs" class="form-control hd-logs-input" rows="4"
+                                              maxlength="8000"
+                                              placeholder="Collez ici les messages d'erreur ou les journaux…"></textarea>
+                                    <span asp-validation-for="Logs" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </section>
+
                         <div class="d-flex flex-wrap gap-2">
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-check2-circle me-2"></i>Créer la réclamation
+                                <i class="ti-icon ti-circle-check me-2"></i>Créer la réclamation
                             </button>
                             <a class="btn btn-outline-secondary" asp-controller="Reclamation" asp-action="Index">
                                 Annuler
@@ -63,7 +103,7 @@
             </article>
 
             <div class="alert alert-light border mt-4 mb-0">
-                <i class="bi bi-info-circle me-2"></i>
+                <i class="ti-icon ti-info-circle me-2"></i>
                 Le référentiel de la réclamation (ex. <strong>HD-2026-001</strong>) est attribué automatiquement.
                 Son statut initial est <strong>Pas encore traitée</strong>.
             </div>

@@ -2,10 +2,22 @@
     ViewData["Title"] = "Accès refusé";
 }
 
-<div class="container mt-5">
-    <div class="alert alert-warning">
-        <h1 class="h4">Accès refusé</h1>
-        <p>Vous n'avez pas les droits nécessaires pour accéder à cette page.</p>
-        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Retour à l'accueil</a>
+<div class="container-fluid px-3 px-lg-4 py-4">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Accès refusé</h1>
+            <p class="page-subtitle">Votre compte n'a pas accès à cette ressource.</p>
+        </div>
     </div>
+
+    <article class="hd-card hd-card-body">
+        <div class="empty-state">
+            <span class="empty-icon"><i class="ti-icon ti-lock" aria-hidden="true"></i></span>
+            <h2 class="h5 mt-3 mb-1">Espace restreint</h2>
+            <p class="text-muted small mb-0">Vous n'avez pas les droits nécessaires pour accéder à cette page.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+                <i class="ti-icon ti-home me-2" aria-hidden="true"></i>Retour à l'accueil
+            </a>
+        </div>
+    </article>
 </div>

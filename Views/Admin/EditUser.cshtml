@@ -6,7 +6,6 @@
 
 <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="page-heading">
-        <span class="eyebrow">Administration</span>
         <h1 class="page-title">Modifier un utilisateur</h1>
         <p class="page-subtitle">Mettez à jour les informations du compte et son rôle.</p>
     </div>
@@ -19,7 +18,7 @@
                         <h2>Informations du compte</h2>
                         <p>Le rôle détermine les accès de l'utilisateur dans l'application.</p>
                     </div>
-                    <i class="bi bi-person-gear fs-4 text-primary"></i>
+                    <i class="ti-icon ti-user-cog fs-4 text-primary"></i>
                 </div>
                 <div class="hd-card-body">
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -36,7 +35,7 @@
                         <div class="mb-3">
                             <label asp-for="Email" class="form-label"></label>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <span class="input-group-text"><i class="ti-icon ti-mail"></i></span>
                                 <input asp-for="Email" class="form-control" autocomplete="username" />
                             </div>
                             <span asp-validation-for="Email" class="text-danger"></span>
@@ -50,7 +49,7 @@
 
                         <div class="d-flex flex-wrap gap-2">
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-check2-circle me-2"></i>Enregistrer
+                                <i class="ti-icon ti-circle-check me-2"></i>Enregistrer
                             </button>
                             <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Users">Annuler</a>
                         </div>
@@ -59,8 +58,8 @@
             </article>
 
             <div class="alert alert-warning border mt-4 mb-0">
-                <i class="bi bi-exclamation-triangle me-2"></i>
-                Vous ne pouvez pas retirer votre propre rôle administrateur.
+                <i class="ti-icon ti-alert-triangle me-2"></i>
+                Après un changement de rôle, l'utilisateur concerné devra se reconnecter. Si vous modifiez votre propre rôle, vous serez redirigé vers votre nouveau tableau de bord.
             </div>
         </div>
     </div>
